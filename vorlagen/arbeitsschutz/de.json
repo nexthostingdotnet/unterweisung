@@ -1,0 +1,14 @@
+{
+	"titel": "Unterweisung Arbeitsschutz: [Arbeitsbereich]",
+	"einleitung": "Gerüst für die Unterweisung im Arbeitsschutz. Die Inhalte kommen aus der Gefährdungsbeurteilung des eigenen Betriebs; alle Stellen in eckigen Klammern ersetzen und nicht zutreffende Abschnitte löschen. Die App dokumentiert, wer die Unterweisung wann bestätigt hat. Die Unterweisung selbst, insbesondere die mündliche Erläuterung und praktische Übungen am Arbeitsplatz, ersetzt sie nicht.",
+	"abschnitte": [
+		{"titel": "Geltungsbereich", "text": "Arbeitsbereich: [Bereich, Abteilung, Tätigkeit]\nVerantwortlich: [Name, Funktion]\nGrundlage: Gefährdungsbeurteilung [Bezeichnung], Stand [Datum]"},
+		{"titel": "Gefährdungen an diesem Arbeitsplatz", "text": "[Gefährdungen aus der Gefährdungsbeurteilung übernehmen, z. B. Stolpern und Stürzen, Lasten heben, Bildschirmarbeit, Maschinen, Gefahrstoffe, Lärm, psychische Belastung]"},
+		{"titel": "Schutzmaßnahmen und Verhaltensregeln", "text": "[Festgelegte technische, organisatorische und persönliche Schutzmaßnahmen und die Regeln für die Beschäftigten]"},
+		{"titel": "Persönliche Schutzausrüstung", "text": "[Erforderliche Schutzausrüstung, wann sie zu tragen ist, wo sie ausgegeben wird, wie sie gepflegt und geprüft wird]"},
+		{"titel": "Verhalten im Notfall", "text": "Notruf: [Nummer]\nErsthelferinnen und Ersthelfer: [Namen, Erreichbarkeit]\nVerbandkasten und Feuerlöscher: [Standorte]\nFlucht- und Rettungswege, Sammelplatz: [Beschreibung]"},
+		{"titel": "Unfälle und Beinaheunfälle melden", "text": "Unfälle, Verletzungen und Beinaheunfälle sofort melden an: [Name, Stelle]. Auch kleine Verletzungen in das Verbandbuch eintragen: [Ort des Verbandbuchs]."},
+		{"titel": "Ansprechpersonen", "text": "Fachkraft für Arbeitssicherheit: [Name, Kontakt]\nBetriebsärztlicher Dienst: [Name, Kontakt]\nSicherheitsbeauftragte: [Namen]"}
+	],
+	"quiz": []
+}

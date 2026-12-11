@@ -1,0 +1,14 @@
+{
+	"titel": "Occupational safety instruction: [work area]",
+	"einleitung": "Template for occupational safety instruction. The content comes from your own company's risk assessment; replace every passage in square brackets and delete sections that do not apply. The app documents who confirmed the instruction and when. It does not replace the instruction itself, in particular the verbal explanation and practical exercises at the workplace.",
+	"abschnitte": [
+		{"titel": "Scope", "text": "Work area: [area, department, activity]\nResponsible: [name, role]\nBasis: risk assessment [title], as of [date]"},
+		{"titel": "Hazards at this workplace", "text": "[Take over the hazards from the risk assessment, e.g. slips, trips and falls, lifting loads, screen work, machinery, hazardous substances, noise, psychological strain]"},
+		{"titel": "Protective measures and rules of conduct", "text": "[Defined technical, organisational and personal protective measures and the rules for employees]"},
+		{"titel": "Personal protective equipment", "text": "[Required protective equipment, when it must be worn, where it is issued, how it is maintained and inspected]"},
+		{"titel": "What to do in an emergency", "text": "Emergency number: [number]\nFirst aiders: [names, how to reach them]\nFirst-aid kit and fire extinguisher: [locations]\nEscape and rescue routes, assembly point: [description]"},
+		{"titel": "Reporting accidents and near misses", "text": "Report accidents, injuries and near misses immediately to: [name, department]. Enter even minor injuries in the first-aid log book: [location of the log book]."},
+		{"titel": "Contact persons", "text": "Occupational safety specialist: [name, contact]\nCompany doctor / occupational health service: [name, contact]\nSafety representatives: [names]"}
+	],
+	"quiz": []
+}

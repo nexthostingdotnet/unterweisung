@@ -1,0 +1,14 @@
+{
+	"titel": "Instructie arbeidsveiligheid: [werkgebied]",
+	"einleitung": "Sjabloon voor de instructie arbeidsveiligheid. De inhoud komt uit de risico-inventarisatie en -evaluatie van het eigen bedrijf; vervang alle passages tussen vierkante haken en verwijder secties die niet van toepassing zijn. De app legt vast wie de instructie wanneer heeft bevestigd. Ze vervangt de instructie zelf niet, met name de mondelinge toelichting en praktische oefeningen op de werkplek.",
+	"abschnitte": [
+		{"titel": "Toepassingsgebied", "text": "Werkgebied: [gebied, afdeling, werkzaamheden]\nVerantwoordelijke: [naam, functie]\nGrondslag: risico-inventarisatie en -evaluatie [titel], stand van [datum]"},
+		{"titel": "Gevaren op deze werkplek", "text": "[Gevaren uit de risico-inventarisatie en -evaluatie overnemen, bijv. struikelen en vallen, tillen, beeldschermwerk, machines, gevaarlijke stoffen, lawaai, psychosociale belasting]"},
+		{"titel": "Beschermende maatregelen en gedragsregels", "text": "[Vastgestelde technische, organisatorische en persoonlijke beschermende maatregelen en de regels voor de medewerkers]"},
+		{"titel": "Persoonlijke beschermingsmiddelen", "text": "[Vereiste beschermingsmiddelen, wanneer ze gedragen moeten worden, waar ze worden uitgereikt, hoe ze worden onderhouden en gekeurd]"},
+		{"titel": "Gedrag bij noodgevallen", "text": "Alarmnummer: [nummer]\nBedrijfshulpverleners: [namen, bereikbaarheid]\nEHBO-koffer en brandblusser: [locaties]\nVlucht- en reddingswegen, verzamelplaats: [beschrijving]"},
+		{"titel": "Ongevallen en bijna-ongevallen melden", "text": "Ongevallen, verwondingen en bijna-ongevallen direct melden bij: [naam, afdeling]. Ook kleine verwondingen in het EHBO-register noteren: [plaats van het register]."},
+		{"titel": "Aanspreekpunten", "text": "Preventiemedewerker / veiligheidskundige: [naam, contact]\nBedrijfsarts / arbodienst: [naam, contact]\nVeiligheidsvertegenwoordigers: [namen]"}
+	],
+	"quiz": []
+}

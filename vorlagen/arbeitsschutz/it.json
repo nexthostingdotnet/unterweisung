@@ -1,0 +1,14 @@
+{
+	"titel": "Formazione sulla sicurezza sul lavoro: [area di lavoro]",
+	"einleitung": "Modello per la formazione sulla sicurezza sul lavoro. I contenuti derivano dalla valutazione dei rischi della propria azienda; sostituire tutti i passaggi tra parentesi quadre ed eliminare le sezioni non pertinenti. L'app documenta chi ha confermato la formazione e quando. Non sostituisce la formazione stessa, in particolare la spiegazione a voce e le esercitazioni pratiche sul posto di lavoro.",
+	"abschnitte": [
+		{"titel": "Ambito di applicazione", "text": "Area di lavoro: [area, reparto, attività]\nResponsabile: [nome, funzione]\nBase: valutazione dei rischi [denominazione], aggiornata al [data]"},
+		{"titel": "Pericoli in questo posto di lavoro", "text": "[Riportare i pericoli dalla valutazione dei rischi, ad es. inciampi e cadute, sollevamento di carichi, lavoro al videoterminale, macchine, sostanze pericolose, rumore, carico psicologico]"},
+		{"titel": "Misure di protezione e regole di comportamento", "text": "[Misure di protezione tecniche, organizzative e individuali stabilite e regole per i lavoratori]"},
+		{"titel": "Dispositivi di protezione individuale", "text": "[Dispositivi di protezione necessari, quando vanno indossati, dove vengono consegnati, come vengono mantenuti e controllati]"},
+		{"titel": "Comportamento in caso di emergenza", "text": "Numero di emergenza: [numero]\nAddetti al primo soccorso: [nomi, reperibilità]\nCassetta di pronto soccorso ed estintore: [posizioni]\nVie di fuga e di soccorso, punto di raccolta: [descrizione]"},
+		{"titel": "Segnalare infortuni e quasi incidenti", "text": "Segnalare subito infortuni, lesioni e quasi incidenti a: [nome, ufficio]. Registrare anche le lesioni lievi nel registro del primo soccorso: [posizione del registro]."},
+		{"titel": "Persone di riferimento", "text": "Responsabile del servizio di prevenzione e protezione: [nome, contatto]\nMedico competente / servizio di medicina del lavoro: [nome, contatto]\nAddetti alla sicurezza: [nomi]"}
+	],
+	"quiz": []
+}

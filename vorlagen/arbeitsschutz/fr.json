@@ -1,0 +1,14 @@
+{
+	"titel": "Formation à la sécurité au travail : [zone de travail]",
+	"einleitung": "Trame pour la formation à la sécurité au travail. Le contenu provient de l'évaluation des risques de votre propre entreprise ; remplacez tous les passages entre crochets et supprimez les sections qui ne s'appliquent pas. L'application documente qui a confirmé la formation et quand. Elle ne remplace pas la formation elle-même, en particulier l'explication orale et les exercices pratiques sur le poste de travail.",
+	"abschnitte": [
+		{"titel": "Champ d'application", "text": "Zone de travail : [zone, service, activité]\nResponsable : [nom, fonction]\nBase : évaluation des risques [intitulé], version du [date]"},
+		{"titel": "Dangers à ce poste de travail", "text": "[Reprendre les dangers de l'évaluation des risques, p. ex. trébuchements et chutes, manutention de charges, travail sur écran, machines, substances dangereuses, bruit, charge psychique]"},
+		{"titel": "Mesures de protection et règles de conduite", "text": "[Mesures de protection techniques, organisationnelles et individuelles définies, et règles applicables aux salariés]"},
+		{"titel": "Équipements de protection individuelle", "text": "[Équipements de protection requis, quand les porter, où ils sont distribués, comment ils sont entretenus et vérifiés]"},
+		{"titel": "Conduite à tenir en cas d'urgence", "text": "Numéro d'urgence : [numéro]\nSecouristes : [noms, comment les joindre]\nTrousse de secours et extincteur : [emplacements]\nVoies d'évacuation et de secours, point de rassemblement : [description]"},
+		{"titel": "Signaler les accidents et les presque-accidents", "text": "Signalez immédiatement les accidents, blessures et presque-accidents à : [nom, service]. Inscrivez même les blessures légères dans le registre des soins : [emplacement du registre]."},
+		{"titel": "Interlocuteurs", "text": "Spécialiste de la sécurité au travail : [nom, contact]\nMédecin du travail / service de santé au travail : [nom, contact]\nRéférents sécurité : [noms]"}
+	],
+	"quiz": []
+}

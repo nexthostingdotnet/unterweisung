@@ -1,0 +1,14 @@
+{
+	"titel": "Instruktion i arbejdsmiljø: [arbejdsområde]",
+	"einleitung": "Skabelon til instruktion i arbejdsmiljø. Indholdet hentes fra virksomhedens egen arbejdspladsvurdering; erstat alle passager i firkantede klammer, og slet afsnit, der ikke er relevante. Appen dokumenterer, hvem der har bekræftet instruktionen, og hvornår. Den erstatter ikke selve instruktionen, især ikke den mundtlige gennemgang og de praktiske øvelser på arbejdspladsen.",
+	"abschnitte": [
+		{"titel": "Anvendelsesområde", "text": "Arbejdsområde: [område, afdeling, opgave]\nAnsvarlig: [navn, funktion]\nGrundlag: arbejdspladsvurdering [betegnelse], pr. [dato]"},
+		{"titel": "Farer på denne arbejdsplads", "text": "[Overfør farerne fra arbejdspladsvurderingen, f.eks. snubleulykker og fald, løft af byrder, skærmarbejde, maskiner, farlige stoffer, støj, psykisk belastning]"},
+		{"titel": "Beskyttelsesforanstaltninger og adfærdsregler", "text": "[Fastlagte tekniske, organisatoriske og personlige beskyttelsesforanstaltninger samt reglerne for medarbejderne]"},
+		{"titel": "Personlige værnemidler", "text": "[Nødvendige værnemidler, hvornår de skal bruges, hvor de udleveres, og hvordan de vedligeholdes og kontrolleres]"},
+		{"titel": "Adfærd i nødsituationer", "text": "Alarmnummer: [nummer]\nFørstehjælpere: [navne, kontaktmulighed]\nFørstehjælpskasse og brandslukker: [placering]\nFlugt- og redningsveje, samlingssted: [beskrivelse]"},
+		{"titel": "Anmeld ulykker og tæt-på-ulykker", "text": "Ulykker, kvæstelser og tæt-på-ulykker skal straks meldes til: [navn, afdeling]. Skriv også små skader i førstehjælpsprotokollen: [placering af protokollen]."},
+		{"titel": "Kontaktpersoner", "text": "Arbejdsmiljørådgiver: [navn, kontakt]\nBedriftslæge / arbejdsmedicinsk tjeneste: [navn, kontakt]\nArbejdsmiljørepræsentanter: [navne]"}
+	],
+	"quiz": []
+}

@@ -1,0 +1,14 @@
+{
+	"titel": "Szkolenie z bezpieczeństwa i higieny pracy: [obszar pracy]",
+	"einleitung": "Szablon szkolenia z bezpieczeństwa i higieny pracy. Treść pochodzi z oceny ryzyka zawodowego własnego zakładu; należy zastąpić wszystkie fragmenty w nawiasach kwadratowych i usunąć sekcje, które nie mają zastosowania. Aplikacja dokumentuje, kto i kiedy potwierdził szkolenie. Nie zastępuje samego szkolenia, w szczególności ustnego omówienia i ćwiczeń praktycznych na stanowisku pracy.",
+	"abschnitte": [
+		{"titel": "Zakres", "text": "Obszar pracy: [obszar, dział, czynność]\nOsoba odpowiedzialna: [imię i nazwisko, stanowisko]\nPodstawa: ocena ryzyka zawodowego [nazwa], stan na [data]"},
+		{"titel": "Zagrożenia na tym stanowisku pracy", "text": "[Przenieść zagrożenia z oceny ryzyka zawodowego, np. potknięcia i upadki, podnoszenie ciężarów, praca przy monitorze, maszyny, substancje niebezpieczne, hałas, obciążenie psychiczne]"},
+		{"titel": "Środki ochrony i zasady postępowania", "text": "[Ustalone techniczne, organizacyjne i indywidualne środki ochrony oraz zasady obowiązujące pracowników]"},
+		{"titel": "Środki ochrony indywidualnej", "text": "[Wymagane środki ochrony indywidualnej, kiedy należy je nosić, gdzie są wydawane, jak się je konserwuje i kontroluje]"},
+		{"titel": "Postępowanie w razie zagrożenia", "text": "Numer alarmowy: [numer]\nOsoby udzielające pierwszej pomocy: [imiona i nazwiska, dostępność]\nApteczka i gaśnica: [lokalizacje]\nDrogi ewakuacyjne i ratunkowe, miejsce zbiórki: [opis]"},
+		{"titel": "Zgłaszanie wypadków i zdarzeń potencjalnie wypadkowych", "text": "Wypadki, urazy i zdarzenia potencjalnie wypadkowe należy niezwłocznie zgłaszać do: [imię i nazwisko, komórka]. Nawet drobne urazy należy wpisać do rejestru udzielonej pierwszej pomocy: [miejsce przechowywania rejestru]."},
+		{"titel": "Osoby kontaktowe", "text": "Specjalista ds. bezpieczeństwa i higieny pracy: [imię i nazwisko, kontakt]\nLekarz medycyny pracy / służba medycyny pracy: [imię i nazwisko, kontakt]\nSpołeczny inspektor pracy / przedstawiciele ds. bezpieczeństwa: [imiona i nazwiska]"}
+	],
+	"quiz": []
+}

@@ -1,0 +1,73 @@
+Nachweis-Paket – Unterweisungen & Richtlinien (Nextcloud-App von Nexthosting)
+==============================================================================
+
+Inhalt
+- bestaetigungen.csv   Wer hat was wann bestätigt (Zeit in UTC), auch Stornos. Trennzeichen Semikolon, UTF-8.
+- kette.jsonl          Alle Einträge als Hash-Kette: Jeder Eintrag enthält den Hash seines Vorgängers.
+- fassungen/           Die veröffentlichten Fassungen der Inhalte (Text, Quiz, Bestehensgrenze, Dokument-Hash).
+- dokumente/           Die Dokumente dieser Fassungen (Dateiname = SHA-256 des Inhalts).
+- anker.json           Zeitstempel-Belege von lizenz.nexthosting.net (nur mit Plus „signierte Dokumentation“).
+- pruefen.php          Prüfskript: php pruefen.php
+- VOLLSTAENDIG.txt     Letzte Datei des Exports. Fehlt sie, brach der Export ab.
+- testschluessel.json  Nur bei Testinstallationen. Damit geprüfte Anker sind kein Beleg.
+
+Was das Prüfskript prüft
+- Jede Fassung passt zu ihrem Hash, jedes Dokument zu dem Hash in seiner Fassung.
+- Jede Fassung liegt unter ihrem Namen (<Inhalt>-v<Version>.json) genau einmal im Paket, und ein Eintrag verweist auf sie.
+- Die Kette ist lückenlos, jeder Eintrag verweist auf eine vorhandene Fassung in seiner Sprache, Stornos auf einen
+  gültigen Eintrag desselben Inhalts und Links.
+- bestaetigungen.csv gibt die Kette wieder (alle Spalten außer der übersetzten Spalte „Teilnahme“; deren Inhalt steht
+  als Code in der letzten Spalte und wird dort verglichen).
+- Anker-Belege sind mit den öffentlichen Anker-Schlüsseln signiert, die fest im Skript stehen, und gehören zu dieser
+  App. Jeder Eintrag wird mit dem ersten Anker verglichen, der ihn deckt.
+
+Was das belegt
+- Ohne gültigen Anker zeigt die Prüfung nur, dass das Paket in sich stimmig ist. Wer Zugriff auf Paket oder
+  Datenbank hat, könnte die ganze Kette neu berechnen. Das Skript sagt dann „NICHT verankert“ (Rückgabe 2).
+- Ein gültiger Anker zeigt, dass die Kette bis zu diesem Eintrag spätestens zur angegebenen Zeit so bestand.
+  Ein späteres Ändern, Löschen oder Einfügen bis dahin fällt auf. Ein Anker belegt aber nur, was zu seiner Zeit schon
+  da war: Liegt er mehr als 3 Tage nach der Zeit eines Eintrags, belegt er für diesen Eintrag nur den späteren Stand.
+  Einträge nach dem letzten Anker sind nicht durch einen Zeitstempel gedeckt.
+- Rückgabe 0: jeder Eintrag zeitnah verankert. Rückgabe 3: nur teilweise oder verspätet verankert (das Skript nennt
+  welche). Für ein vollständig gedecktes Paket vor dem Export in der App „Jetzt verankern“ drücken.
+- Wer eine Fassung veröffentlicht hat und wann (veroeffentlicht, veroeffentlicht_von), steht nicht im Hash der
+  Fassung und ist deshalb nicht geschützt. Geschützt sind Text, Quiz, Bestehensgrenze und Dokument.
+- Stornierte Einträge bleiben in der Kette; der Storno-Eintrag nennt, wer storniert hat und warum.
+- Das Paket zeigt den Stand bis zu seinem letzten Eintrag. Spätere Einträge, auch Stornos, kann es nicht ausschließen:
+  Wer nur ein älteres Paket vorlegt, verschweigt sie unbemerkt. Für einen aktuellen Stand ein frisches Paket verlangen.
+- Nicht verglichen werden die Kopfzeile der Tabelle und die übersetzte Spalte „Teilnahme“; maßgeblich ist der Code in
+  der letzten Spalte.
+- Wird die Uhr der Nextcloud um mehr als 10 Minuten zurückgestellt, kann auch ein echtes Paket als fehlerhaft oder
+  rückdatiert gelten. Die Uhr des Servers sollte automatisch gestellt werden (NTP).
+- Das Paket dokumentiert die Unterweisung. Ob eine Unterweisung inhaltlich ausreicht, entscheidet die Firma selbst.
+
+Für eine ernsthafte Prüfung (zum Beispiel durch Dritte) das Prüfskript nicht aus diesem Paket nehmen, sondern aus
+dem veröffentlichten Quellcode der App (vorlagen/nachweis/pruefen.php). Die Anker-Schlüssel stehen dort zusätzlich
+in lib/Lizenz/AnkerSchluessel.php.
+
+Record export – Staff Briefings & Policies (Nextcloud app by Nexthosting)
+=========================================================================
+
+- bestaetigungen.csv   who confirmed what and when (UTC), including cancellations; semicolon separated, UTF-8
+- kette.jsonl          all entries as a hash chain (each entry contains the hash of its predecessor)
+- fassungen/           the published versions of the contents (text, quiz, pass mark, document hash)
+- dokumente/           the documents of these versions (file name = SHA-256 of the content)
+- anker.json           timestamp receipts from lizenz.nexthosting.net (Plus "signed record" only)
+- pruefen.php          check script: php pruefen.php
+- VOLLSTAENDIG.txt     last file of the export; if it is missing, the export was cut off
+- testschluessel.json  test installations only; anchors checked with it are no proof
+
+The script checks versions, documents, the chain, cancellations, that the table matches the chain, and anchor
+receipts against the public anchor keys built into the script. Without a valid anchor the export is only shown to be
+internally consistent (result "NOT anchored", exit code 2): someone with access could recompute the whole chain.
+A valid anchor shows that the chain up to that entry existed at the latest at the stated time; later entries are
+reported as not covered. An anchor only proves what existed at its time: if it is more than 3 days later than an
+entry, it proves only the later state for that entry. Exit code 0: every entry anchored in time; 3: anchored only
+partly or late (the script lists which). Press "Anchor now" in the app before exporting to cover every entry. Who
+published a version and when is not part of its hash and therefore not protected. The export shows the state up to its
+last entry; it cannot rule out later entries, cancellations included, so ask for a fresh export for a current state.
+The table header and the translated column "Participation" are not compared; the code in the last column counts. If
+the clock of the Nextcloud is set back by more than 10 minutes, a genuine export may be reported as faulty or backdated.
+For a check by third parties, take the script from the published source code of the app,
+not from this export. The export documents the briefing; whether a briefing is sufficient in substance is for the
+company to decide.

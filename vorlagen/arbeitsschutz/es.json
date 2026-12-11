@@ -1,0 +1,14 @@
+{
+	"titel": "Formación en seguridad y salud en el trabajo: [área de trabajo]",
+	"einleitung": "Plantilla para la formación en seguridad y salud en el trabajo. El contenido procede de la evaluación de riesgos de su propia empresa; sustituya todos los pasajes entre corchetes y elimine las secciones que no procedan. La aplicación documenta quién confirmó la formación y cuándo. No sustituye a la formación en sí, en particular la explicación oral y los ejercicios prácticos en el puesto de trabajo.",
+	"abschnitte": [
+		{"titel": "Ámbito de aplicación", "text": "Área de trabajo: [área, departamento, actividad]\nResponsable: [nombre, cargo]\nBase: evaluación de riesgos [denominación], a fecha de [fecha]"},
+		{"titel": "Peligros en este puesto de trabajo", "text": "[Trasladar los peligros de la evaluación de riesgos, p. ej. tropiezos y caídas, manipulación de cargas, trabajo con pantallas, máquinas, sustancias peligrosas, ruido, carga psicosocial]"},
+		{"titel": "Medidas de protección y normas de conducta", "text": "[Medidas de protección técnicas, organizativas y personales establecidas y normas para los trabajadores]"},
+		{"titel": "Equipos de protección individual", "text": "[Equipos de protección necesarios, cuándo deben usarse, dónde se entregan, cómo se mantienen y se revisan]"},
+		{"titel": "Actuación en caso de emergencia", "text": "Teléfono de emergencias: [número]\nSocorristas: [nombres, cómo localizarlos]\nBotiquín y extintor: [ubicaciones]\nVías de evacuación y salvamento, punto de reunión: [descripción]"},
+		{"titel": "Notificar accidentes y casi accidentes", "text": "Notifique de inmediato los accidentes, lesiones y casi accidentes a: [nombre, departamento]. Anote también las lesiones leves en el registro de primeros auxilios: [ubicación del registro]."},
+		{"titel": "Personas de contacto", "text": "Técnico de prevención de riesgos laborales: [nombre, contacto]\nMédico del trabajo / servicio de salud laboral: [nombre, contacto]\nDelegados de prevención: [nombres]"}
+	],
+	"quiz": []
+}
