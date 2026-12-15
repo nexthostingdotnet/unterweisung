@@ -91,9 +91,21 @@ class InhaltDienst {
 		return $this->kurz($z) + [
 			'daten' => $entwurf,
 			'gruppen' => $this->zuweisungen($id),
-			'geaendert_seit_fassung' => $fassung === null || Daten::kanonisch($fassung['daten']) !== Daten::kanonisch($entwurf),
+			'geaendert_seit_fassung' => $fassung === null || Daten::kanonisch($fassung['daten']) !== Daten::kanonisch(self::fassungsInhalt($entwurf, Zeile::int($z, 'quiz_mindest'))),
 			'veroeffentlicht' => $fassung === null ? null : $fassung['veroeffentlicht'],
 		];
+	}
+
+	/**
+	 * Inhalt, so wie er in einer Fassung gespeichert wird (mit Bestehensgrenze des Quiz). Veröffentlichen und der
+	 * Vergleich „Entwurf weicht von der Fassung ab“ verwenden dieselbe Form, sonst gilt ein frisch veröffentlichter
+	 * Entwurf sofort als geändert.
+	 *
+	 * @param array<array-key, mixed> $entwurf
+	 * @return array{standard: string, sprachen: array<string, array{titel: string, einleitung: string, abschnitte: list<array{titel: string, text: string}>, quiz: list<array{frage: string, antworten: list<string>, richtig: list<int>}>}>, datei: array{name: string, mime: string, hash: string, groesse: int}|null, paket: array{id: string, version: string, stand: string, norm: list<string>, hinweis: string}|null, quiz_mindest?: int}
+	 */
+	public static function fassungsInhalt(array $entwurf, int $quizMindest, bool $streng = false): array {
+		return Daten::pruefen(['quiz_mindest' => $quizMindest] + $entwurf, $streng);
 	}
 
 	public function anlegen(string $titel, string $sprache, string $uid, ?array $daten = null, string $art = 'seite', ?string $paketId = null): int {
@@ -164,7 +176,7 @@ class InhaltDienst {
 		if (Zeile::str($z, 'status') === 'archiv') {
 			throw Fehler::konflikt('archiviert');
 		}
-		$daten = Daten::pruefen(['quiz_mindest' => Zeile::int($z, 'quiz_mindest')] + Zeile::json($z, 'daten'), true);
+		$daten = self::fassungsInhalt(Zeile::json($z, 'daten'), Zeile::int($z, 'quiz_mindest'), true);
 		$version = Zeile::int($z, 'version');
 		$alt = $this->fassung($id, $version);
 		if ($alt !== null && Daten::kanonisch($alt['daten']) === Daten::kanonisch($daten)) {

@@ -12,6 +12,9 @@
 				<NcAppNavigationItem :name="t('unterweisung', 'My briefings')"
 					href="#/meine"
 					:active="route.seite === 'meine' || route.seite === 'meine-ansicht'">
+					<template #icon>
+						<NcIconSvgWrapper :svg="ICONS.meine" :size="20" />
+					</template>
 					<template v-if="offenAnzahl > 0" #counter>
 						<NcCounterBubble :count="offenAnzahl" />
 					</template>
@@ -20,16 +23,32 @@
 					<NcAppNavigationCaption :name="t('unterweisung', 'Management')" />
 					<NcAppNavigationItem :name="t('unterweisung', 'Contents')"
 						href="#/inhalte"
-						:active="route.seite === 'inhalte' || route.seite === 'inhalt'" />
+						:active="route.seite === 'inhalte' || route.seite === 'inhalt'">
+						<template #icon>
+							<NcIconSvgWrapper :svg="ICONS.inhalte" :size="20" />
+						</template>
+					</NcAppNavigationItem>
 					<NcAppNavigationItem :name="t('unterweisung', 'Content packages')"
 						href="#/pakete"
-						:active="route.seite === 'pakete'" />
+						:active="route.seite === 'pakete'">
+						<template #icon>
+							<NcIconSvgWrapper :svg="ICONS.pakete" :size="20" />
+						</template>
+					</NcAppNavigationItem>
 					<NcAppNavigationItem :name="t('unterweisung', 'Documentation')"
 						href="#/nachweis"
-						:active="route.seite === 'nachweis'" />
+						:active="route.seite === 'nachweis'">
+						<template #icon>
+							<NcIconSvgWrapper :svg="ICONS.nachweis" :size="20" />
+						</template>
+					</NcAppNavigationItem>
 					<NcAppNavigationItem :name="t('unterweisung', 'Settings')"
 						href="#/einstellungen"
-						:active="route.seite === 'einstellungen'" />
+						:active="route.seite === 'einstellungen'">
+						<template #icon>
+							<NcIconSvgWrapper :svg="ICONS.einstellungen" :size="20" />
+						</template>
+					</NcAppNavigationItem>
 				</template>
 			</template>
 		</NcAppNavigation>
@@ -72,6 +91,7 @@ import NcAppNavigationItem from '@nextcloud/vue/components/NcAppNavigationItem'
 import NcContent from '@nextcloud/vue/components/NcContent'
 import NcCounterBubble from '@nextcloud/vue/components/NcCounterBubble'
 import NcDialog from '@nextcloud/vue/components/NcDialog'
+import NcIconSvgWrapper from '@nextcloud/vue/components/NcIconSvgWrapper'
 import MeineAnsicht from './meine/MeineAnsicht.vue'
 import MeineListe from './meine/MeineListe.vue'
 import EinstellungenSeite from './verwaltung/EinstellungenSeite.vue'
@@ -81,6 +101,7 @@ import NachweisSeite from './verwaltung/NachweisSeite.vue'
 import PaketListe from './verwaltung/PaketListe.vue'
 import { api } from './api.ts'
 import { beantworten, rueckfrage } from './frage.ts'
+import { ICONS } from './icons.ts'
 import { useRolle } from './rolle.ts'
 import { useRoute } from './routen.ts'
 import { fehlerText } from './texte.ts'

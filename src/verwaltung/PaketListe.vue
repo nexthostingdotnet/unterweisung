@@ -10,7 +10,7 @@
 		<p class="uw-leise">
 			{{ t('unterweisung', 'Maintained contents with version, date and references. A package is taken over as a draft: check it, add your own details and publish it yourself.') }}
 		</p>
-		<p class="uw-leise">
+		<p v-if="pakete !== null && !ohnePlus" class="uw-leise">
 			{{ t('unterweisung', 'The server fetches packages once a day.') }}
 			<template v-if="rolle.admin">
 				{{ t('unterweisung', 'You can fetch them now on the Plus page in the administration settings.') }}
@@ -93,7 +93,7 @@ import type { Paket } from '../api.ts'
 
 import { showError, showSuccess } from '@nextcloud/dialogs'
 import { getLanguage, t } from '@nextcloud/l10n'
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
@@ -110,6 +110,8 @@ const fehler = ref('')
 const plusFehlt = ref(false)
 const arbeitet = ref(false)
 const sprache = reactive<Record<string, string>>({})
+// Ohne Plus gibt es nichts abzurufen: dann nur der Plus-Hinweis, nicht zusätzlich „ruft einmal täglich ab“
+const ohnePlus = computed(() => plusFehlt.value || (pakete.value !== null && pakete.value.length > 0 && pakete.value.every((p) => p.zustand === 'ohne_plus')))
 const eigene = getLanguage().split(/[-_]/)[0]
 
 function nutzbar(p: Paket): boolean {

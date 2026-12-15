@@ -13,6 +13,8 @@ use OCA\Unterweisung\Service\Fehler;
 use OCA\Unterweisung\Service\LinkDienst;
 use OCA\Unterweisung\Service\StatusDienst;
 use OCA\Unterweisung\Service\Zugriff;
+use OCP\IDateTimeFormatter;
+use OCP\IDateTimeZone;
 use OCP\IURLGenerator;
 use OCP\L10N\IFactory;
 use OCP\Notification\AlreadyProcessedException;
@@ -38,6 +40,8 @@ class Hinweise implements INotifier {
 		private StatusDienst $status,
 		private Zugriff $zugriff,
 		private LinkDienst $links,
+		private IDateTimeFormatter $datum,
+		private IDateTimeZone $zeitzone,
 	) {
 	}
 
@@ -76,7 +80,7 @@ class Hinweise implements INotifier {
 			$notification->setParsedSubject($l->t('Please read and confirm "%s"', [$titel]));
 		}
 		if (is_int($s['frist_bis'])) {
-			$notification->setParsedMessage($l->t('Due by %s', [gmdate('Y-m-d', $s['frist_bis'])]));
+			$notification->setParsedMessage($l->t('Due by %s', [$this->datum->formatDate($s['frist_bis'], 'medium', $this->zeitzone->getTimeZone($s['frist_bis'], $uid), $l)]));
 		}
 		$notification->setLink($this->url->linkToRouteAbsolute(Application::APP_ID . '.seite.index') . '#/meine/' . $id);
 		$notification->setIcon($this->url->getAbsoluteURL($this->url->imagePath(Application::APP_ID, 'app-dark.svg')));

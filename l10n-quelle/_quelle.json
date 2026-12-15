@@ -337,7 +337,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/App.vue:10",
-				"src/App.vue:37"
+				"src/App.vue:56"
 			]
 		},
 		"Briefings and policies assigned to you will appear here.": {
@@ -349,7 +349,7 @@
 		"Cancel": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:101",
+				"src/App.vue:122",
 				"src/verwaltung/InhaltLinks.vue:70"
 			]
 		},
@@ -542,14 +542,14 @@
 		"Content packages": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:24",
+				"src/App.vue:31",
 				"src/verwaltung/PaketListe.vue:9"
 			]
 		},
 		"Contents": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:21",
+				"src/App.vue:24",
 				"src/verwaltung/InhaltListe.vue:9"
 			]
 		},
@@ -599,6 +599,12 @@
 			"plural": false,
 			"fundstellen": [
 				"src/texte.ts:90"
+			]
+		},
+		"Data protection": {
+			"plural": false,
+			"fundstellen": [
+				"src/plusTexteApp.ts:17"
 			]
 		},
 		"Deadline": {
@@ -679,7 +685,7 @@
 		"Documentation": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:27",
+				"src/App.vue:38",
 				"src/verwaltung/NachweisSeite.vue:9"
 			]
 		},
@@ -722,13 +728,13 @@
 		"Draft created. Check it, assign groups and publish it.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PaketListe.vue:156"
+				"src/verwaltung/PaketListe.vue:158"
 			]
 		},
 		"Due by %s": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Notification/Hinweise.php:79"
+				"lib/Notification/Hinweise.php:83"
 			]
 		},
 		"Edit": {
@@ -818,7 +824,7 @@
 		"Further submissions over this link are paused for a while. If the link was passed on, switch it off and cancel entries that are not genuine. For an event, raise the limits of the link.": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Notification/Hinweise.php:99"
+				"lib/Notification/Hinweise.php:103"
 			]
 		},
 		"Get current package state": {
@@ -863,6 +869,12 @@
 			"plural": false,
 			"fundstellen": [
 				"src/meine/MeineAnsicht.vue:130"
+			]
+		},
+		"IT security": {
+			"plural": false,
+			"fundstellen": [
+				"src/plusTexteApp.ts:15"
 			]
 		},
 		"Keep entry": {
@@ -928,7 +940,7 @@
 		"Link \"%s\" received more submissions than allowed": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Notification/Hinweise.php:98"
+				"lib/Notification/Hinweise.php:102"
 			]
 		},
 		"Link copied.": {
@@ -1006,7 +1018,7 @@
 		"Management": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:20"
+				"src/App.vue:23"
 			]
 		},
 		"Manager groups": {
@@ -1102,6 +1114,12 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/InhaltZuweisung.vue:56"
+			]
+		},
+		"NIS2 training for management": {
+			"plural": false,
+			"fundstellen": [
+				"src/plusTexteApp.ts:18"
 			]
 		},
 		"No anchor yet.": {
@@ -1275,7 +1293,7 @@
 		"Overdue: please confirm \"%s\"": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Notification/Hinweise.php:74"
+				"lib/Notification/Hinweise.php:78"
 			]
 		},
 		"Page not available": {
@@ -1338,6 +1356,12 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/InhaltZuweisung.vue:44"
+			]
+		},
+		"Phishing": {
+			"plural": false,
+			"fundstellen": [
+				"src/plusTexteApp.ts:16"
 			]
 		},
 		"Plain text. An empty line starts a new paragraph, lines starting with “- ” become a list.": {
@@ -1411,7 +1435,7 @@
 		"Please read and confirm \"%s\"": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Notification/Hinweise.php:76"
+				"lib/Notification/Hinweise.php:80"
 			]
 		},
 		"Please read and confirm by {datum}.": {
@@ -1670,7 +1694,7 @@
 		"Settings": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:30",
+				"src/App.vue:45",
 				"src/verwaltung/EinstellungenSeite.vue:9",
 				"src/verwaltung/InhaltEditor.vue:156"
 			]
@@ -1732,7 +1756,7 @@
 		"Staff Briefings & Policies": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Notification/Hinweise.php:51",
+				"lib/Notification/Hinweise.php:55",
 				"lib/Settings/AdminSection.php:35"
 			]
 		},
