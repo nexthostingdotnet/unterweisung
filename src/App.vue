@@ -54,6 +54,7 @@
 		</NcAppNavigation>
 
 		<NcAppContent :page-heading="t('unterweisung', 'Briefings')">
+			<HinweisKarte v-if="rolle.verwalter" />
 			<MeineAnsicht v-if="route.seite === 'meine-ansicht'"
 				:id="route.id"
 				:eintrag="meinEintrag"
@@ -105,6 +106,7 @@ import { ICONS } from './icons.ts'
 import { useRolle } from './rolle.ts'
 import { useRoute } from './routen.ts'
 import { fehlerText } from './texte.ts'
+import HinweisKarte from './lizenz/HinweisKarte.vue'
 
 const rolle = useRolle()
 const route = useRoute()

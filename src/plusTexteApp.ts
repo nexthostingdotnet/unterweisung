@@ -7,7 +7,11 @@
 import { t } from '@nextcloud/l10n'
 import { inhaltName as paketName } from './lizenz/plusTexte.ts'
 
-export { ablehnungText, datum, datumZeit, fehlerText, hinweisText, inhaltZustand, tageBis } from './lizenz/plusTexte.ts'
+// Alles Übrige unverändert aus dem Lizenzpaket (bei neuen Exporten von plusTexte.ts hier ergänzen).
+export {
+	ablehnungText, appAnzeigename, datum, datumZeit, fehlerText, GITHUB_ISSUES, hinweisText, imTestText, imTestTextFuer,
+	INHALTE_AENDERUNGEN, inhaltZustand, STORE_BEWERTUNG, tageBis,
+} from './lizenz/plusTexte.ts'
 
 /** Anzeigename eines Inhaltspakets; unbekannte Schlüssel bleiben roh. */
 export function inhaltName(paket: string): string {

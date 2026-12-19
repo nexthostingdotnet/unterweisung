@@ -9,6 +9,7 @@ namespace OCA\Unterweisung\Controller;
 
 use OCA\Unterweisung\AppInfo\Application;
 use OCA\Unterweisung\Lizenz\Gratis;
+use OCA\Unterweisung\Lizenz\Hinweise;
 use OCA\Unterweisung\Lizenz\Uebersicht;
 use OCA\Unterweisung\Service\Zugriff;
 use OCP\AppFramework\Controller;
@@ -31,6 +32,7 @@ class SeiteController extends Controller {
 		private Zugriff $zugriff,
 		private IInitialState $initialState,
 		private Uebersicht $uebersicht,
+		private Hinweise $hinweise,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -44,6 +46,8 @@ class SeiteController extends Controller {
 		$verwalter = $this->zugriff->istVerwalter($uid);
 		if ($verwalter) {
 			$this->uebersicht->bereitstellen($this->initialState);
+			// Test- oder Bewertungskarte (nur Admins, höchstens eine je Aufruf; Beschluss Reichweite 19.12.)
+			$this->hinweise->bereitstellen($this->initialState);
 		}
 		$this->initialState->provideInitialState('rolle', [
 			'verwalter' => $verwalter,

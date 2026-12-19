@@ -6,7 +6,17 @@
 
 Assign briefings, trainings and policies to groups and record who confirmed what and when
 
-App for Nextcloud by Nexthosting (nexthosting.net). Licence: AGPL-3.0-or-later.
+[![Licence: AGPL-3.0-or-later](https://img.shields.io/badge/licence-AGPL--3.0--or--later-blue)](LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/nexthostingdotnet/unterweisung)](https://github.com/nexthostingdotnet/unterweisung/releases)
+[![Nextcloud 34–35](https://img.shields.io/badge/Nextcloud-34%E2%80%9335-0082c9)](https://apps.nextcloud.com/apps/unterweisung)
+
+- App Store: https://apps.nextcloud.com/apps/unterweisung
+- Website: https://nexthosting.net/en/apps/staff-briefings
+- Licence: AGPL-3.0-or-later
+- Nextcloud: 34–35
+- The free version sends nothing to us ([what the licence check sends](#what-the-licence-check-sends)).
+
+App for Nextcloud by Nexthosting (nexthosting.net).
 
 ## What the app does
 

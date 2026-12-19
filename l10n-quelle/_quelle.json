@@ -188,12 +188,6 @@
 				"src/verwaltung/PaketListe.vue:20"
 			]
 		},
-		"An administrator can switch it on in the administration settings.": {
-			"plural": false,
-			"fundstellen": [
-				"src/verwaltung/PlusHinweis.vue:12"
-			]
-		},
 		"Anchor created.": {
 			"plural": false,
 			"fundstellen": [
@@ -349,7 +343,7 @@
 		"Cancel": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:122",
+				"src/App.vue:124",
 				"src/verwaltung/InhaltLinks.vue:70"
 			]
 		},
@@ -1447,8 +1441,7 @@
 		"Plus settings": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PaketListe.vue:17",
-				"src/verwaltung/PlusHinweis.vue:10"
+				"src/verwaltung/PaketListe.vue:17"
 			]
 		},
 		"Preview": {
