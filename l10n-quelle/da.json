@@ -19,6 +19,7 @@
 		"Kæden er komplet: %n post kontrolleret.",
 		"Kæden er komplet: %n poster kontrolleret."
 	],
+	"(answer {nr})": "(svar {nr})",
 	"{datum} (version {version})": "{datum} (version {version})",
 	"{richtig} of {gesamt} answers were correct. At least {prozent} % are needed.": "{richtig} af {gesamt} svar var rigtige. Mindst {prozent} % kræves.",
 	"%1$s of %2$s answers are correct. At least %3$s %% are needed. Please read the marked questions again and correct your answers.": "%1$s af %2$s svar er rigtige. Mindst %3$s %% kræves. Læs de markerede spørgsmål igen, og ret dine svar.",
@@ -178,6 +179,7 @@
 	"Links without account": "Links uden konto",
 	"Maintained content packages with version, date and references, in 8 languages": "Vedligeholdte indholdspakker med version, dato og henvisninger, på 8 sprog",
 	"Maintained contents with version, date and references. A package is taken over as a draft: check it, add your own details and publish it yourself.": "Vedligeholdt indhold med version, dato og henvisninger. En pakke overtages som udkast: tjek den, tilføj dine egne oplysninger, og udgiv den selv.",
+	"Manage content": "Administrer indhold",
 	"Management": "Administration",
 	"Manager groups": "Administratorgrupper",
 	"Managers": "Administratorer",

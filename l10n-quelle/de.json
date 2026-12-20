@@ -19,6 +19,7 @@
 		"Die Kette ist vollständig: %n Eintrag geprüft.",
 		"Die Kette ist vollständig: %n Einträge geprüft."
 	],
+	"(answer {nr})": "(Antwort {nr})",
 	"{datum} (version {version})": "{datum} (Fassung {version})",
 	"{richtig} of {gesamt} answers were correct. At least {prozent} % are needed.": "{richtig} von {gesamt} Antworten waren richtig. Mindestens {prozent} % sind nötig.",
 	"%1$s of %2$s answers are correct. At least %3$s %% are needed. Please read the marked questions again and correct your answers.": "%1$s von %2$s Antworten sind richtig. Mindestens %3$s %% sind nötig. Lies die markierten Fragen noch einmal und korrigiere deine Antworten.",
@@ -178,6 +179,7 @@
 	"Links without account": "Links ohne Konto",
 	"Maintained content packages with version, date and references, in 8 languages": "Gepflegte Inhaltspakete mit Fassung, Datum und Quellen, in 8 Sprachen",
 	"Maintained contents with version, date and references. A package is taken over as a draft: check it, add your own details and publish it yourself.": "Gepflegte Inhalte mit Fassung, Datum und Quellen. Ein Paket wird als Entwurf übernommen: Prüfe es, ergänze deine eigenen Angaben und veröffentliche es selbst.",
+	"Manage content": "Inhalte verwalten",
 	"Management": "Verwaltung",
 	"Manager groups": "Verwaltungsgruppen",
 	"Managers": "Verwaltende",

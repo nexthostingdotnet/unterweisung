@@ -117,12 +117,19 @@
 						:maxlength="500"
 						rows="2" />
 					<div v-for="(_, i) in q.antworten" :key="'x' + i" class="uw-editor__antwort">
-						<NcTextField v-model="q.antworten[i]" :label="t('unterweisung', 'Answer {nr}', { nr: i + 1 })" :maxlength="500" />
-						<NcCheckboxRadioSwitch :model-value="q.richtig.includes(i)"
+						<span class="uw-editor__nr" aria-hidden="true">{{ i + 1 }}</span>
+						<NcTextField v-model="q.antworten[i]"
+							class="uw-editor__text"
+							:label="t('unterweisung', 'Answer {nr}', { nr: i + 1 })"
+							:maxlength="500" />
+						<NcCheckboxRadioSwitch class="uw-editor__richtig"
+							:model-value="q.richtig.includes(i)"
 							@update:model-value="(an: boolean) => s && (s.quiz[nr] = richtigSetzen(q, i, an))">
 							{{ t('unterweisung', 'Correct') }}
+							<span class="hidden-visually">{{ t('unterweisung', '(answer {nr})', { nr: i + 1 }) }}</span>
 						</NcCheckboxRadioSwitch>
-						<NcButton variant="tertiary"
+						<NcButton class="uw-editor__weg"
+							variant="tertiary"
 							:disabled="q.antworten.length <= 2"
 							:aria-label="t('unterweisung', 'Remove answer {nr}', { nr: i + 1 })"
 							@click="s && (s.quiz[nr] = antwortEntfernen(q, i))">
@@ -438,11 +445,49 @@ async function paketHolen(): Promise<void> {
 	border-block-start: 1px solid var(--color-border);
 }
 
+.uw-editor__frage {
+	container-type: inline-size;
+}
+
 .uw-editor__antwort {
 	display: grid;
-	grid-template-columns: 1fr auto auto;
+	grid-template-columns: auto minmax(0, 1fr) auto auto;
 	align-items: end;
 	gap: calc(var(--default-grid-baseline) * 2);
+}
+
+.uw-editor__nr {
+	align-self: center;
+	min-width: 2ch;
+	font-weight: bold;
+	text-align: end;
+}
+
+/* Schmale Fläche: die Antwort bekommt die ganze Zeile, darunter „Richtig“ links und „Entfernen“ rechts */
+@container (max-width: 480px) {
+	.uw-editor__antwort {
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: center;
+	}
+
+	.uw-editor__text {
+		grid-column: 2 / -1;
+	}
+
+	.uw-editor__nr {
+		align-self: end;
+		padding-block-end: calc(var(--default-grid-baseline) * 3);
+	}
+
+	.uw-editor__richtig {
+		grid-column: 2;
+		grid-row: 2;
+	}
+
+	.uw-editor__weg {
+		grid-column: 3;
+		grid-row: 2;
+	}
 }
 
 .uw-editor__leiste {

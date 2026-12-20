@@ -39,17 +39,23 @@
 					</thead>
 					<tbody>
 						<tr v-for="i in inhalte" :key="i.id">
-							<td>
+							<td class="uw-tabelle__titel">
 								<a :href="'#/inhalte/' + i.id" class="uw-link">{{ i.titel }}</a>
 								<span v-if="i.paket" class="uw-leise uw-block">{{ t('unterweisung', 'From content package') }}</span>
 							</td>
-							<td>
+							<td class="uw-tabelle__status">
 								<StatusMarke :status="i.status" />
 							</td>
-							<td>{{ i.version || '–' }}</td>
-							<td>{{ i.sprachen.join(', ') }}</td>
-							<td>{{ (i.gruppen ?? []).length ? (i.gruppen ?? []).join(', ') : '–' }}</td>
-							<td>
+							<td class="uw-tabelle__mehr">
+								{{ i.version || '–' }}
+							</td>
+							<td class="uw-tabelle__mehr">
+								{{ i.sprachen.join(', ') }}
+							</td>
+							<td class="uw-tabelle__mehr">
+								{{ (i.gruppen ?? []).length ? (i.gruppen ?? []).join(', ') : '–' }}
+							</td>
+							<td class="uw-tabelle__zahlen" :data-label="t('unterweisung', 'Done / open / overdue')">
 								<template v-if="i.zaehler">
 									{{ i.zaehler.erledigt }} / {{ i.zaehler.offen }} / {{ i.zaehler.ueberfaellig }}
 								</template>

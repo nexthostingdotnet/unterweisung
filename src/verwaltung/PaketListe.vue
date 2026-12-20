@@ -99,6 +99,7 @@ import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import PlusHinweis from './PlusHinweis.vue'
 import { ApiFehler, api, plusSeiteUrl } from '../api.ts'
+import { inhaltName } from '../plusTexteApp.ts'
 import { useRolle } from '../rolle.ts'
 import { gehe } from '../routen.ts'
 import { fehlerText, paketZustandText, sprachName, tagDatum } from '../texte.ts'
@@ -123,7 +124,8 @@ function spracheFuer(p: Paket): string {
 }
 
 function titelVon(p: Paket): string {
-	return p.titel[spracheFuer(p)] || p.id
+	// Vor dem ersten Abruf gibt es keinen Titel: dann der lesbare Standardname statt des Paketschlüssels
+	return p.titel[spracheFuer(p)] || inhaltName(p.id)
 }
 
 function zusammenfassungVon(p: Paket): string {

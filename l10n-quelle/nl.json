@@ -19,6 +19,7 @@
 		"De keten is compleet: %n vermelding gecontroleerd.",
 		"De keten is compleet: %n vermeldingen gecontroleerd."
 	],
+	"(answer {nr})": "(antwoord {nr})",
 	"{datum} (version {version})": "{datum} (versie {version})",
 	"{richtig} of {gesamt} answers were correct. At least {prozent} % are needed.": "{richtig} van {gesamt} antwoorden waren goed. Minstens {prozent} % is nodig.",
 	"%1$s of %2$s answers are correct. At least %3$s %% are needed. Please read the marked questions again and correct your answers.": "%1$s van %2$s antwoorden zijn goed. Minstens %3$s %% is nodig. Lees de gemarkeerde vragen nog eens en verbeter je antwoorden.",
@@ -178,6 +179,7 @@
 	"Links without account": "Links zonder account",
 	"Maintained content packages with version, date and references, in 8 languages": "Onderhouden inhoudspakketten met versie, datum en verwijzingen, in 8 talen",
 	"Maintained contents with version, date and references. A package is taken over as a draft: check it, add your own details and publish it yourself.": "Onderhouden inhoud met versie, datum en verwijzingen. Een pakket wordt als concept overgenomen: controleer het, voeg je eigen gegevens toe en publiceer het zelf.",
+	"Manage content": "Inhoud beheren",
 	"Management": "Beheer",
 	"Manager groups": "Beheerdersgroepen",
 	"Managers": "Beheerders",

@@ -11,7 +11,11 @@
 		<NcNoteCard v-else-if="fehler" type="error" :text="fehler" />
 		<NcEmptyContent v-else-if="eintraege !== null && eintraege.length === 0"
 			:name="t('unterweisung', 'Nothing to confirm')"
-			:description="t('unterweisung', 'Briefings and policies assigned to you will appear here.')" />
+			:description="t('unterweisung', 'Briefings and policies assigned to you will appear here.')">
+			<template v-if="rolle.verwalter" #action>
+				<a href="#/inhalte" class="uw-link">{{ t('unterweisung', 'Manage content') }}</a>
+			</template>
+		</NcEmptyContent>
 		<ul v-else-if="eintraege" class="uw-meine">
 			<li v-for="e in eintraege" :key="e.id">
 				<a :href="'#/meine/' + e.id" class="uw-meine__eintrag">
@@ -32,7 +36,10 @@ import NcEmptyContent from '@nextcloud/vue/components/NcEmptyContent'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import StatusMarke from '../components/StatusMarke.vue'
+import { useRolle } from '../rolle.ts'
 import { datum } from '../texte.ts'
+
+const rolle = useRolle()
 
 defineProps<{
 	eintraege: MeinEintrag[] | null

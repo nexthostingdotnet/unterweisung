@@ -24,6 +24,7 @@
 		"La catena è completa: %n voci verificate.",
 		"La catena è completa: %n voci verificate."
 	],
+	"(answer {nr})": "(risposta {nr})",
 	"{datum} (version {version})": "{datum} (versione {version})",
 	"{richtig} of {gesamt} answers were correct. At least {prozent} % are needed.": "{richtig} risposte corrette su {gesamt}. Serve almeno il {prozent} %.",
 	"%1$s of %2$s answers are correct. At least %3$s %% are needed. Please read the marked questions again and correct your answers.": "%1$s risposte corrette su %2$s. Serve almeno il %3$s %%. Rileggi le domande contrassegnate e correggi le risposte.",
@@ -183,6 +184,7 @@
 	"Links without account": "Link senza account",
 	"Maintained content packages with version, date and references, in 8 languages": "Pacchetti di contenuti curati con versione, data e riferimenti, in 8 lingue",
 	"Maintained contents with version, date and references. A package is taken over as a draft: check it, add your own details and publish it yourself.": "Contenuti curati con versione, data e riferimenti. Un pacchetto viene preso come bozza: controllalo, aggiungi i tuoi dati e pubblicalo tu stesso.",
+	"Manage content": "Gestisci i contenuti",
 	"Management": "Gestione",
 	"Manager groups": "Gruppi di gestori",
 	"Managers": "Gestori",

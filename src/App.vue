@@ -195,6 +195,8 @@ onMounted(meineLaden)
 
 #unterweisung .uw-kasten h3 {
 	margin: 0;
+	overflow-wrap: break-word;
+	hyphens: auto;
 }
 
 #unterweisung .uw-zeile {
@@ -232,6 +234,7 @@ onMounted(meineLaden)
 
 #unterweisung .uw-tabelle-rahmen {
 	overflow-x: auto;
+	container-type: inline-size;
 }
 
 #unterweisung .uw-tabelle {
@@ -250,6 +253,37 @@ onMounted(meineLaden)
 #unterweisung .uw-tabelle th {
 	color: var(--color-text-maxcontrast);
 	font-weight: normal;
+}
+
+/* Schmale Fläche: je Kurs Titel, darunter Status und Zahlen statt breiter Tabelle */
+@container (max-width: 840px) {
+	#unterweisung .uw-tabelle thead,
+	#unterweisung .uw-tabelle .uw-tabelle__mehr {
+		display: none;
+	}
+
+	#unterweisung .uw-tabelle,
+	#unterweisung .uw-tabelle tbody,
+	#unterweisung .uw-tabelle tr,
+	#unterweisung .uw-tabelle td {
+		display: block;
+	}
+
+	#unterweisung .uw-tabelle tr {
+		padding-block: calc(var(--default-grid-baseline) * 2);
+		border-block-end: 1px solid var(--color-border);
+	}
+
+	#unterweisung .uw-tabelle td {
+		padding: var(--default-grid-baseline) calc(var(--default-grid-baseline) * 2);
+		border: none;
+		overflow-wrap: anywhere;
+	}
+
+	#unterweisung .uw-tabelle__zahlen::before {
+		content: attr(data-label) ': ';
+		color: var(--color-text-maxcontrast);
+	}
 }
 
 #unterweisung .uw-angaben {

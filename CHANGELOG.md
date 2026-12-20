@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 – 2026-12-20
+
+- Quiz editor on narrow screens: each answer gets the full row, with "Correct" below on the left and "Remove" on the right. The answer number stays visible and is part of the accessible names.
+- Contents list on narrow screens: long template titles wrap instead of pushing the page sideways, and each course shows its status and counts directly below the title instead of a wide table.
+- Content packages: before the first fetch the packages show readable names (for example "IT security") instead of internal keys.
+- "My briefings": when nothing is assigned, managers see a quiet "Manage content" link to the editor.
+
 ## 0.2.0 – 2026-12-19
 
 - Start page (administrators only): after a few days of real use the app may show one quiet card offering the free 30-day trial of Plus, and later one asking for an honest rating in the Nextcloud App Store. At most one card per page view, each with "Later" and "Don't show again". No notification, no pop-up. They can be switched off on the Plus page ("Hints in this app (trial, rating)").

@@ -60,7 +60,7 @@ Für Firmen, Vereine und öffentliche Stellen, die ihre Mitarbeitenden regelmä�
 **Datenschutz:** Ohne Schlüssel und ohne Test sendet diese App nichts an uns. Mit Schlüssel oder Test prüft sie einmal am Tag die Lizenz bei lizenz.nexthosting.net (Server in Deutschland) – nie Namen, Bestätigungen oder Dateien. Zeitanker senden nur einen Hashwert. Anonyme Nutzungsstatistiken bleiben aus, solange kein Administrator sie einschaltet. [Details](https://docs.nexthosting.net/nextcloud-apps/unterweisung/)
 
 [Preise und Bestellung](https://nexthosting.net/apps/unterweisungen) · [Anleitung](https://docs.nexthosting.net/nextcloud-apps/unterweisung/) · support@nexthosting.net]]></description>
-	<version>0.2.0</version>
+	<version>0.2.1</version>
 	<licence>agpl</licence>
 	<author mail="support@nexthosting.net" homepage="https://nexthosting.net">Nexthosting (Friedl &amp; Friedl GbR)</author>
 	<namespace>Unterweisung</namespace>

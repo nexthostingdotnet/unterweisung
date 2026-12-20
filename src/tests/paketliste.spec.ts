@@ -54,3 +54,21 @@ describe('PaketListe ohne Plus', () => {
 		expect(w.text()).not.toContain('Needs Plus')
 	})
 })
+
+describe('PaketListe vor dem ersten Abruf', () => {
+	it('zeigt lesbare Standardnamen statt der Paketschlüssel', async () => {
+		axiosMock.get.mockResolvedValue({
+			data: {
+				pakete: [
+					{ ...paket('keins'), id: 'it_sicherheit', titel: {}, sprachen: [] },
+					{ ...paket('keins'), id: 'nis2_leitung', titel: {}, sprachen: [] },
+				],
+			},
+		})
+		const w = await oeffnen()
+		expect(w.text()).toContain('IT security')
+		expect(w.text()).toContain('NIS2 training for management')
+		expect(w.text()).not.toContain('it_sicherheit')
+		expect(w.text()).not.toContain('nis2_leitung')
+	})
+})

@@ -24,6 +24,7 @@
 		"La cadena está completa: %n entradas comprobadas.",
 		"La cadena está completa: %n entradas comprobadas."
 	],
+	"(answer {nr})": "(respuesta {nr})",
 	"{datum} (version {version})": "{datum} (versión {version})",
 	"{richtig} of {gesamt} answers were correct. At least {prozent} % are needed.": "{richtig} de {gesamt} respuestas correctas. Se necesita al menos un {prozent} %.",
 	"%1$s of %2$s answers are correct. At least %3$s %% are needed. Please read the marked questions again and correct your answers.": "%1$s de %2$s respuestas correctas. Se necesita al menos un %3$s %%. Lee de nuevo las preguntas marcadas y corrige tus respuestas.",
@@ -183,6 +184,7 @@
 	"Links without account": "Enlaces sin cuenta",
 	"Maintained content packages with version, date and references, in 8 languages": "Paquetes de contenidos mantenidos con versión, fecha y referencias, en 8 idiomas",
 	"Maintained contents with version, date and references. A package is taken over as a draft: check it, add your own details and publish it yourself.": "Contenidos mantenidos con versión, fecha y referencias. Un paquete se adopta como borrador: revísalo, añade tus propios datos y publícalo tú mismo.",
+	"Manage content": "Gestionar contenidos",
 	"Management": "Gestión",
 	"Manager groups": "Grupos de gestores",
 	"Managers": "Gestores",
