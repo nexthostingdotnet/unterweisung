@@ -56,6 +56,7 @@ class VerwaltungController extends Controller {
 		foreach ($this->inhalte->liste() as $i) {
 			$i['zaehler'] = $i['status'] === 'aktiv' ? $this->status->stand((int)$i['id'])['zaehler'] : null;
 			$i['gruppen'] = $this->inhalte->zuweisungen((int)$i['id']);
+			$i['gruppen_namen'] = $this->inhalte->gruppenNamen($i['gruppen']);
 			$liste[] = $i;
 		}
 		return new JSONResponse(['inhalte' => $liste, 'vorlagen' => array_map(static fn (string $v): array => ['name' => $v, 'sprachen' => InhaltDienst::vorlageSprachen($v)], self::VORLAGEN)]);
@@ -188,7 +189,8 @@ class VerwaltungController extends Controller {
 	public function einstellungen(): JSONResponse {
 		$uid = $this->zugriff->verwalter();
 		return new JSONResponse([
-			'verwalter_gruppen' => $this->konfig->verwalterGruppen(),
+			'verwalter_gruppen' => $gruppen = $this->konfig->verwalterGruppen(),
+			'gruppen_namen' => $this->inhalte->gruppenNamen($gruppen),
 			'anker_an' => $this->konfig->ankerAn(),
 			'erinnerungen_an' => $this->konfig->erinnerungenAn(),
 			'darf_aendern' => $this->zugriff->istAdmin($uid),
@@ -201,7 +203,12 @@ class VerwaltungController extends Controller {
 	#[Gratis]
 	public function einstellungenSetzen(array $verwalter_gruppen = [], bool $anker_an = true, bool $erinnerungen_an = true): JSONResponse {
 		$gruppen = [];
+		$alt = $this->konfig->verwalterGruppen();
 		foreach ($verwalter_gruppen as $g) {
+			// inzwischen gelöschte Gruppe, die noch eingetragen war: fällt weg, statt das Speichern zu blockieren
+			if (is_string($g) && in_array($g, $alt, true) && !$this->gruppen->groupExists($g)) {
+				continue;
+			}
 			if (!is_string($g) || !$this->gruppen->groupExists($g) || count($gruppen) >= 50) {
 				throw Fehler::ungueltig('gruppe');
 			}

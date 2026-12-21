@@ -90,7 +90,8 @@ class InhaltDienst {
 		$fassung = $this->fassung($id, Zeile::int($z, 'version'));
 		return $this->kurz($z) + [
 			'daten' => $entwurf,
-			'gruppen' => $this->zuweisungen($id),
+			'gruppen' => $gruppen = $this->zuweisungen($id),
+			'gruppen_namen' => $this->gruppenNamen($gruppen),
 			'geaendert_seit_fassung' => $fassung === null || Daten::kanonisch($fassung['daten']) !== Daten::kanonisch(self::fassungsInhalt($entwurf, Zeile::int($z, 'quiz_mindest'))),
 			'veroeffentlicht' => $fassung === null ? null : $fassung['veroeffentlicht'],
 		];
@@ -229,7 +230,8 @@ class InhaltDienst {
 
 	public function statusSetzen(int $id, string $status): void {
 		$z = $this->zeile($id);
-		if (!in_array($status, ['aktiv', 'archiv'], true) || ($status === 'aktiv' && Zeile::int($z, 'version') === 0)) {
+		// ein nie veröffentlichter Entwurf lässt sich nicht archivieren: er käme nie wieder zurück
+		if (!in_array($status, ['aktiv', 'archiv'], true) || Zeile::int($z, 'version') === 0) {
 			throw Fehler::ungueltig('status');
 		}
 		$q = $this->db->getQueryBuilder();
@@ -298,12 +300,38 @@ class InhaltDienst {
 		return $aus;
 	}
 
-	/** @param list<mixed> $gruppen */
+	/**
+	 * Anzeigenamen zu Gruppen-IDs (bei LDAP ist die ID oft nicht lesbar). Gelöschte Gruppen behalten ihre ID.
+	 *
+	 * @param list<string> $ids
+	 * @return array<string, string>
+	 */
+	public function gruppenNamen(array $ids): array {
+		$aus = [];
+		foreach ($ids as $id) {
+			$aus[$id] = $this->gruppen->get($id)?->getDisplayName() ?? $id;
+		}
+		return $aus;
+	}
+
+	/**
+	 * Zuweisungen ersetzen. Inzwischen gelöschte Gruppen, die noch zugewiesen waren, fallen dabei still weg, sonst
+	 * ließe sich die Zuweisung nie wieder speichern.
+	 *
+	 * @param list<mixed> $gruppen
+	 */
 	public function zuweisungenSetzen(int $id, array $gruppen): void {
 		$this->zeile($id);
+		$alt = array_fill_keys($this->zuweisungen($id), true);
 		$neu = [];
 		foreach ($gruppen as $g) {
-			if (!is_string($g) || $g === '' || strlen($g) > 64 || !$this->gruppen->groupExists($g)) {
+			if (!is_string($g) || $g === '' || strlen($g) > 64) {
+				throw Fehler::ungueltig('gruppe');
+			}
+			if (!$this->gruppen->groupExists($g)) {
+				if (isset($alt[$g])) {
+					continue;
+				}
 				throw Fehler::ungueltig('gruppe');
 			}
 			$neu[$g] = true;
@@ -311,7 +339,6 @@ class InhaltDienst {
 		if (count($neu) > 200) {
 			throw Fehler::ungueltig('gruppe');
 		}
-		$alt = array_flip($this->zuweisungen($id));
 		$jetzt = $this->zeit->getTime();
 		foreach (array_keys($neu) as $g) {
 			if (!isset($alt[$g])) {

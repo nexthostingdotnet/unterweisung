@@ -99,7 +99,7 @@ class TeilnehmerController extends Controller {
 			]);
 		}
 		$erg = $this->teilnahme->bestaetigen($id, $version, $hash, $sprache, $antworten, $gelesen, [
-			'art' => 'konto', 'uid' => $uid, 'name' => Daten::kurz($this->zugriff->anzeigename() ?: $uid, 'name', 128), 'zusatz' => null, 'link_id' => null,
+			'art' => 'konto', 'uid' => $uid, 'name' => Daten::kurz(mb_substr($this->zugriff->anzeigename() ?: $uid, 0, 128), 'name', 128), 'zusatz' => null, 'link_id' => null,
 		]);
 		return new JSONResponse([
 			'bestanden' => $erg['bestanden'],

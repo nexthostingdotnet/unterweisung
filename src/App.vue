@@ -76,7 +76,8 @@
 			:name="rueckfrage.titel"
 			:message="rueckfrage.text"
 			:buttons="knoepfe"
-			@update:open="(offen: boolean) => { if (!offen) beantworten(false) }" />
+			:size="rueckfrage.nein ? 'normal' : 'small'"
+			@update:open="(offen: boolean) => { if (!offen) beantworten('abbruch') }" />
 	</NcContent>
 </template>
 
@@ -121,8 +122,9 @@ const meinEintrag = computed(() => {
 })
 
 const knoepfe = computed(() => [
-	{ label: t('unterweisung', 'Cancel'), callback: () => beantworten(false) },
-	{ label: rueckfrage.ja, variant: rueckfrage.gefaehrlich ? 'error' as const : 'primary' as const, callback: () => beantworten(true) },
+	{ label: t('unterweisung', 'Cancel'), callback: () => beantworten('abbruch') },
+	...(rueckfrage.nein ? [{ label: rueckfrage.nein, variant: 'tertiary' as const, callback: () => beantworten('nein') }] : []),
+	{ label: rueckfrage.ja, variant: rueckfrage.gefaehrlich ? 'error' as const : 'primary' as const, callback: () => beantworten('ja') },
 ])
 
 async function meineLaden(): Promise<void> {

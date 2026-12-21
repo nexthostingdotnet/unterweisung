@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.2 – 2026-12-21
+
+- Editor: switching tabs or pages with unsaved changes no longer loses them. The app asks whether to save the draft, discard the changes or stay. The same applies to selected groups that have not been saved.
+- Content packages: the note of a package ("adapt before publishing …") is for managers. It now appears in the editor and no longer on the page participants read.
+- Links without account: a required extra question can no longer be skipped by leaving it empty.
+- Links without account: after a failed quiz or a missing entry the page jumps to the message instead of the top of the text. Lists and dates are shown as in the app.
+- Links without account: raising only "At most per 10 minutes" for an event no longer fails because of the daily limit.
+- Assignment: a deleted group no longer blocks saving. Groups appear with their display names.
+- Published content without a group shows a note with a link to the assignment. Before publishing, the app points out remaining passages in square brackets from a template.
+- Content packages: the page says what to do while packages have not been fetched yet, and lists the packages without Plus as well.
+- Documentation: "Anchor now" on a day that already has an anchor says that new entries are anchored tomorrow, instead of reporting the service as unreachable.
+- Names with "&" or "<" are shown correctly in links, documents and references.
+- Lines starting with "–" are shown as a list.
+- A draft that was never published can no longer be archived by a direct request; it could not be restored.
+
 ## 0.2.1 – 2026-12-20
 
 - Quiz editor on narrow screens: each answer gets the full row, with "Correct" below on the left and "Remove" on the right. The answer number stays visible and is part of the accessible names.

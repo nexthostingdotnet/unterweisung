@@ -50,7 +50,7 @@
 					</div>
 					<QrCode v-if="qrOffen.includes(l.id)"
 						:text="l.adresse"
-						:alt="t('unterweisung', 'QR code for the link “{name}”', { name: l.bezeichnung })"
+						:alt="t('unterweisung', 'QR code for the link “{name}”', { name: l.bezeichnung }, ROH)"
 						:dateiname="'qr-' + inhalt.id + '-' + l.id + '.png'" />
 				</template>
 				<p v-else class="uw-leise">
@@ -120,7 +120,7 @@ import { ApiFehler, api } from '../api.ts'
 import { fragen } from '../frage.ts'
 import { DROSSEL_10_MIN, DROSSEL_TAG, kopieren, linkDaten, MAX_STANDARD, zeitZuTag } from '../links.ts'
 import { usePlus } from '../lizenz/usePlus.ts'
-import { datum, fehlerText } from '../texte.ts'
+import { datum, fehlerText, ROH, tagDatum } from '../texte.ts'
 
 const props = defineProps<{ inhalt: InhaltVoll }>()
 
@@ -142,11 +142,11 @@ function linkInfo(l: Link): string {
 	const teile = [n('unterweisung', '%n confirmation', '%n confirmations', l.teilnahmen)]
 	teile.push(t('unterweisung', 'limit {max}', { max: l.max_teilnahmen }))
 	if (l.drossel_gemeldet) {
-		teile.push(t('unterweisung', 'submission limit reached on {tag}', { tag: l.drossel_gemeldet }))
+		teile.push(t('unterweisung', 'submission limit reached on {tag}', { tag: tagDatum(l.drossel_gemeldet) }))
 	}
 	teile.push(l.gueltig_bis ? t('unterweisung', 'valid until {datum}', { datum: datum(l.gueltig_bis) }) : t('unterweisung', 'no end date'))
 	if (l.zusatz_frage) {
-		teile.push(t('unterweisung', 'extra question: {frage}', { frage: l.zusatz_frage }))
+		teile.push(t('unterweisung', 'extra question: {frage}', { frage: l.zusatz_frage }, ROH))
 	}
 	return teile.join(' · ')
 }
@@ -219,7 +219,7 @@ async function umschalten(l: Link): Promise<void> {
 async function loeschen(l: Link): Promise<void> {
 	if (!await fragen(
 		t('unterweisung', 'Delete link'),
-		t('unterweisung', 'The link “{name}” stops working and is deleted. Printed QR codes no longer work.', { name: l.bezeichnung }),
+		t('unterweisung', 'The link “{name}” stops working and is deleted. Printed QR codes no longer work.', { name: l.bezeichnung }, ROH),
 		t('unterweisung', 'Delete'),
 		true,
 	)) {

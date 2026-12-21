@@ -31,6 +31,8 @@ const props = defineProps<{
 	modelValue: string[]
 	label: string
 	disabled?: boolean
+	/** Anzeigenamen der gewählten Gruppen vom Server (die Suche liefert nur die ersten 50 Treffer) */
+	anfangsnamen?: Record<string, string>
 }>()
 
 const emit = defineEmits<{ 'update:modelValue': [gruppen: string[]] }>()
@@ -40,7 +42,7 @@ const namen = ref<Record<string, string>>({})
 const sucht = ref(false)
 let zaehler = 0
 
-const gewaehlt = computed<Gruppe[]>(() => props.modelValue.map((id) => ({ id, name: namen.value[id] ?? id })))
+const gewaehlt = computed<Gruppe[]>(() => props.modelValue.map((id) => ({ id, name: namen.value[id] ?? props.anfangsnamen?.[id] ?? id })))
 const optionen = computed<Gruppe[]>(() => treffer.value.filter((g) => !props.modelValue.includes(g.id)))
 
 async function suchen(suche: string): Promise<void> {

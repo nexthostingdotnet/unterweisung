@@ -53,7 +53,7 @@
 								{{ i.sprachen.join(', ') }}
 							</td>
 							<td class="uw-tabelle__mehr">
-								{{ (i.gruppen ?? []).length ? (i.gruppen ?? []).join(', ') : '–' }}
+								{{ (i.gruppen ?? []).map((g) => i.gruppen_namen?.[g] ?? g).join(', ') || '–' }}
 							</td>
 							<td class="uw-tabelle__zahlen" :data-label="t('unterweisung', 'Done / open / overdue')">
 								<template v-if="i.zaehler">

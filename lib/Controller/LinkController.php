@@ -110,7 +110,7 @@ class LinkController extends Controller {
 	public function stornieren(int $seq, string $grund = ''): JSONResponse {
 		$uid = $this->zugriff->verwalter();
 		$grund = Daten::kurz($grund, 'grund', 100);
-		$name = Daten::kurz($this->zugriff->anzeigename() ?: $uid, 'name', 128);
+		$name = Daten::kurz(mb_substr($this->zugriff->anzeigename() ?: $uid, 0, 128), 'name', 128);
 		try {
 			$e = $this->bestaetigungen->stornieren($seq, $uid, $name, $grund);
 		} finally {

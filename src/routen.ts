@@ -3,6 +3,7 @@
 //
 // Einfache Navigation über den Teil nach „#“ (ohne vue-router). Die Benachrichtigungen verlinken auf #/meine/<id>.
 import { readonly, ref } from 'vue'
+import { bewacht, verlassen, wacheAufheben } from './ungespeichert.ts'
 
 export type InhaltTab = 'inhalt' | 'zuweisung' | 'links'
 
@@ -56,8 +57,32 @@ export function hashVon(r: Route): string {
 
 const aktuell = ref<Route>(routeAus(typeof window === 'undefined' ? '' : window.location.hash))
 
-function hashGeaendert(): void {
-	aktuell.value = routeAus(window.location.hash)
+let fragt = false
+
+/**
+ * Neue Adresse übernehmen. Hat der Editor ungespeicherte Änderungen, bleibt die Ansicht (und ihre Adresse) stehen, bis
+ * die Person entschieden hat; danach geht es zum gewünschten Ziel.
+ */
+async function hashGeaendert(): Promise<void> {
+	const ziel = window.location.hash
+	const hier = hashVon(aktuell.value)
+	if (!bewacht() || hashVon(routeAus(ziel)) === hier) {
+		aktuell.value = routeAus(ziel)
+		return
+	}
+	window.history.replaceState(window.history.state, '', hier)
+	if (fragt) {
+		return
+	}
+	fragt = true
+	try {
+		if (await verlassen()) {
+			wacheAufheben()
+			window.location.hash = ziel
+		}
+	} finally {
+		fragt = false
+	}
 }
 
 let gestartet = false

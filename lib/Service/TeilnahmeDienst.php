@@ -35,7 +35,8 @@ class TeilnahmeDienst {
 	}
 
 	/**
-	 * Was Teilnehmende sehen: eine Sprache, Quiz ohne Lösungen.
+	 * Was Teilnehmende sehen: eine Sprache, Quiz ohne Lösungen. Der Hinweis eines Pakets („vor dem Veröffentlichen
+	 * anpassen …“) richtet sich an Verwaltende und steht nur im Editor.
 	 *
 	 * @return array<string, mixed>
 	 */
@@ -53,7 +54,7 @@ class TeilnahmeDienst {
 			'sprachen' => $verfuegbar,
 			'inhalt' => Daten::ohneLoesung($d['sprachen'][$sprache]),
 			'datei' => $d['datei'] === null ? null : ['name' => $d['datei']['name'], 'mime' => $d['datei']['mime'], 'groesse' => $d['datei']['groesse']],
-			'paket' => $d['paket'] === null ? null : ['version' => $d['paket']['version'], 'stand' => $d['paket']['stand'], 'norm' => $d['paket']['norm'], 'hinweis' => $d['paket']['hinweis']],
+			'paket' => $d['paket'] === null ? null : ['version' => $d['paket']['version'], 'stand' => $d['paket']['stand'], 'norm' => $d['paket']['norm']],
 			'quiz_mindest' => $d['quiz_mindest'] ?? Zeile::int($z, 'quiz_mindest'),
 		];
 	}

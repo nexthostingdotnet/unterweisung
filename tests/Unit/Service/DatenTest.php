@@ -12,6 +12,16 @@ use OCA\Unterweisung\Service\Fehler;
 use PHPUnit\Framework\TestCase;
 
 class DatenTest extends TestCase {
+	/** Dieselbe Zerlegung wie bloecke() in src/texte.ts: Die öffentliche Seite zeigt Listen wie die App. */
+	public function testBloecke(): void {
+		$this->assertSame([], Daten::bloecke(''));
+		$this->assertSame([
+			['art' => 'absatz', 'text' => "Zeile 1\nZeile 2"],
+			['art' => 'liste', 'punkte' => ['eins', 'zwei', 'drei']],
+			['art' => 'absatz', 'text' => 'Ende - kein Punkt'],
+		], Daten::bloecke("Zeile 1\nZeile 2\n- eins\n– zwei\n• drei\nEnde - kein Punkt"));
+	}
+
 	/** @return array<string, mixed> */
 	private static function beispiel(): array {
 		return [

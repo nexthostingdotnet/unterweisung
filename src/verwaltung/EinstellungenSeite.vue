@@ -23,6 +23,7 @@
 				</p>
 				<GruppenWahl v-model="werte.verwalter_gruppen"
 					:label="t('unterweisung', 'Manager groups')"
+					:anfangsnamen="werte.gruppen_namen"
 					:disabled="!werte.darf_aendern || arbeitet" />
 
 				<h3>{{ t('unterweisung', 'Reminders') }}</h3>

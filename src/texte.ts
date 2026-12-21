@@ -5,6 +5,12 @@
 import { getCanonicalLocale, getLanguage, n, t } from '@nextcloud/l10n'
 import { ApiFehler } from './api.ts'
 
+/**
+ * Für t() mit fremdem Text (Namen, Fragen, Dateinamen): Vue maskiert die Ausgabe selbst. Ohne diese Angabe maskiert t()
+ * zusätzlich, und aus „Müller & Söhne“ wird „Müller &amp; Söhne“. Nie zusammen mit v-html verwenden.
+ */
+export const ROH = { escape: false, sanitize: false }
+
 /** Unix-Sekunden als Datum (ohne Uhrzeit). */
 export function datum(s: number | null | undefined): string {
 	if (!s) {
@@ -160,11 +166,11 @@ export function fehlerText(e: unknown): string {
 	return f ? f() : t('unterweisung', 'Error: {code}', { code: e.code })
 }
 
-/** Block eines Textes: Absatz oder Aufzählung (Zeilen, die mit „- “ beginnen). */
+/** Block eines Textes: Absatz oder Aufzählung (Zeilen, die mit „- “ beginnen). Wie Daten::bloecke in PHP. */
 export type Block = { art: 'absatz', text: string } | { art: 'liste', punkte: string[] }
 
 /**
- * Reinen Text in Absätze und Aufzählungen zerlegen. Leerzeilen trennen Absätze; Zeilen mit „- “ oder „• “ am Anfang
+ * Reinen Text in Absätze und Aufzählungen zerlegen. Leerzeilen trennen Absätze; Zeilen mit „- “, „– “ oder „• “ am Anfang
  * werden zu einer Liste. Ergebnis wird nur als Text ausgegeben (nie als HTML).
  */
 export function bloecke(text: string): Block[] {
@@ -184,7 +190,7 @@ export function bloecke(text: string): Block[] {
 		}
 	}
 	for (const zeile of text.replace(/\r\n?/g, '\n').split('\n')) {
-		const punkt = /^\s*[-•]\s+(.*)$/.exec(zeile)
+		const punkt = /^\s*[-–•]\s+(.*)$/.exec(zeile)
 		if (punkt) {
 			absatzEnde()
 			liste.push(punkt[1])

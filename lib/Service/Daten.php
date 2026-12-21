@@ -208,6 +208,37 @@ final class Daten {
 		return $t;
 	}
 
+	/**
+	 * Text in Absätze und Aufzählungen zerlegen (Zeilen, die mit „- “, „– “ oder „• “ beginnen), wie bloecke() in
+	 * src/texte.ts. Für die öffentliche Seite (templates/oeffentlich/formular.php); Ausgabe dort nur als Text.
+	 *
+	 * @psalm-api
+	 *
+	 * @return list<array{art: 'absatz', text: string}|array{art: 'liste', punkte: non-empty-list<string>}>
+	 */
+	public static function bloecke(string $text): array {
+		$aus = [];
+		$absatz = [];
+		$liste = [];
+		foreach ([...explode("\n", $text), ''] as $zeile) {
+			$istPunkt = preg_match('/^\s*[-–•]\s+(.*)$/u', $zeile, $m) === 1;
+			if ($absatz !== [] && ($istPunkt || trim($zeile) === '')) {
+				$aus[] = ['art' => 'absatz', 'text' => implode("\n", $absatz)];
+				$absatz = [];
+			}
+			if ($liste !== [] && !$istPunkt) {
+				$aus[] = ['art' => 'liste', 'punkte' => $liste];
+				$liste = [];
+			}
+			if ($istPunkt) {
+				$liste[] = $m[1];
+			} elseif (trim($zeile) !== '') {
+				$absatz[] = $zeile;
+			}
+		}
+		return $aus;
+	}
+
 	/** JSON mit sortierten Schlüsseln (rekursiv): gleiche Daten ergeben dieselben Bytes und denselben Hash. */
 	public static function kanonisch(mixed $d): string {
 		return json_encode(self::sortiert($d), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);

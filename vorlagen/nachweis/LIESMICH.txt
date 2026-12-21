@@ -29,7 +29,8 @@ Was das belegt
   da war: Liegt er mehr als 3 Tage nach der Zeit eines Eintrags, belegt er für diesen Eintrag nur den späteren Stand.
   Einträge nach dem letzten Anker sind nicht durch einen Zeitstempel gedeckt.
 - Rückgabe 0: jeder Eintrag zeitnah verankert. Rückgabe 3: nur teilweise oder verspätet verankert (das Skript nennt
-  welche). Für ein vollständig gedecktes Paket vor dem Export in der App „Jetzt verankern“ drücken.
+  welche). Für ein vollständig gedecktes Paket vor dem Export in der App „Jetzt verankern“ drücken. Je Tag (UTC) gibt
+  es nur einen Anker: Kamen danach noch Einträge dazu, am nächsten Tag nach dem neuen Anker exportieren.
 - Wer eine Fassung veröffentlicht hat und wann (veroeffentlicht, veroeffentlicht_von), steht nicht im Hash der
   Fassung und ist deshalb nicht geschützt. Geschützt sind Text, Quiz, Bestehensgrenze und Dokument.
 - Stornierte Einträge bleiben in der Kette; der Storno-Eintrag nennt, wer storniert hat und warum.
@@ -63,7 +64,8 @@ internally consistent (result "NOT anchored", exit code 2): someone with access 
 A valid anchor shows that the chain up to that entry existed at the latest at the stated time; later entries are
 reported as not covered. An anchor only proves what existed at its time: if it is more than 3 days later than an
 entry, it proves only the later state for that entry. Exit code 0: every entry anchored in time; 3: anchored only
-partly or late (the script lists which). Press "Anchor now" in the app before exporting to cover every entry. Who
+partly or late (the script lists which). Press "Anchor now" in the app before exporting to cover every entry. There
+is one anchor per day (UTC): if entries were added after it, export the next day after the new anchor. Who
 published a version and when is not part of its hash and therefore not protected. The export shows the state up to its
 last entry; it cannot rule out later entries, cancellations included, so ask for a fresh export for a current state.
 The table header and the translated column "Participation" are not compared; the code in the last column counts. If

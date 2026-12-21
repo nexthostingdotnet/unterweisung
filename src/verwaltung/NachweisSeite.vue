@@ -73,7 +73,7 @@
 <script setup lang="ts">
 import type { Nachweis } from '../api.ts'
 
-import { showError, showSuccess } from '@nextcloud/dialogs'
+import { showError, showInfo, showSuccess } from '@nextcloud/dialogs'
 import { n, t } from '@nextcloud/l10n'
 import { onMounted, ref } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
@@ -111,6 +111,8 @@ async function verankern(): Promise<void> {
 			showSuccess(t('unterweisung', 'Anchor created.'))
 		} else if (r.ergebnis === 'nichts_neu') {
 			showSuccess(t('unterweisung', 'Nothing new since the last anchor.'))
+		} else if (r.ergebnis === 'heute_schon') {
+			showInfo(t('unterweisung', 'There is already an anchor for today. Entries added since then are anchored tomorrow.'))
 		} else {
 			showError(t('unterweisung', 'The timestamp anchor is switched off.'))
 		}

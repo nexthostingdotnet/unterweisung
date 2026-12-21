@@ -38,6 +38,8 @@ describe('PaketListe ohne Plus', () => {
 		const w = await oeffnen()
 		expect(w.text()).toContain('Needs Plus')
 		expect(w.text()).not.toContain(TAEGLICH)
+		// was es gibt, steht auch ohne Plus da
+		expect(w.text()).toContain('NIS2 training for management')
 	})
 
 	it('alle Pakete „ohne_plus“: nur der Plus-Hinweis', async () => {

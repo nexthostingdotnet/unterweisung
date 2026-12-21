@@ -68,7 +68,7 @@ class AnkerDienst {
 	/**
 	 * Kopf der Kette verankern, wenn seit dem letzten Anker etwas dazukam.
 	 *
-	 * @return string ok | nichts_neu | aus | fehler
+	 * @return string ok | nichts_neu | heute_schon | aus | fehler
 	 */
 	public function verankern(bool $auchHeuteSchon = false): string {
 		if (!$this->moeglich()) {
@@ -86,6 +86,10 @@ class AnkerDienst {
 		try {
 			$u = $this->anker->verankern(self::KETTE, $tag, $kopf['seq'], $kopf['kette']);
 		} catch (LizenzFehler $e) {
+			// Der Lizenzserver nimmt je Tag nur einen Anker für diese Kette an. Das ist keine Störung: Neues kommt morgen dran.
+			if ($e->grund === 'anker_abgelehnt' && $e->detail === 'anker_vergeben' && $letzter !== null && $letzter['tag'] === $tag) {
+				return 'heute_schon';
+			}
 			$this->logger->info('Anker: {grund}', ['app' => Application::APP_ID, 'grund' => $e->grund]);
 			return 'fehler';
 		} catch (\InvalidArgumentException $e) {

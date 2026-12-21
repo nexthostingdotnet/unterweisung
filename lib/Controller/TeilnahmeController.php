@@ -30,6 +30,7 @@ use OCP\AppFramework\Http\EmptyFeaturePolicy;
 use OCP\AppFramework\Http\Response;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\Defaults;
+use OCP\IDateTimeFormatter;
 use OCP\IRequest;
 use OCP\IURLGenerator;
 use OCP\L10N\IFactory;
@@ -61,6 +62,7 @@ class TeilnahmeController extends Controller {
 		private IURLGenerator $url,
 		private IAppManager $apps,
 		private Defaults $theming,
+		private IDateTimeFormatter $datum,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -120,7 +122,8 @@ class TeilnahmeController extends Controller {
 		$name = $this->nameOderNull($eingabe['name']);
 		$frage = Zeile::strOderNull($link, 'zusatz_frage');
 		$zusatz = $frage === null ? null : $this->kurzOderLeer($eingabe['zusatz'], 100);
-		if ($name === null || ($frage !== null && $zusatz === null)) {
+		// die Zusatzfrage ist Pflicht, wenn der Link eine hat (so steht es auch am Feld)
+		if ($name === null || ($frage !== null && ($zusatz === null || $zusatz === ''))) {
 			return $this->formular($token, $link, $wunsch, ['fehler' => 'name'] + $eingabe, Http::STATUS_BAD_REQUEST);
 		}
 		if (!$eingabe['gelesen']) {
@@ -130,7 +133,7 @@ class TeilnahmeController extends Controller {
 		// Obergrenze des Links prüft sperre() oben; gezählt wird erst nach dem Eintragen (kein Zähler bleibt hängen)
 		try {
 			$erg = $this->teilnahme->bestaetigen($inhaltId, $version, $this->text('hash'), $sprache, $eingabe['antworten'], true, [
-				'art' => 'link', 'uid' => null, 'name' => $name, 'zusatz' => $zusatz === '' ? null : $zusatz, 'link_id' => $linkId,
+				'art' => 'link', 'uid' => null, 'name' => $name, 'zusatz' => $zusatz, 'link_id' => $linkId,
 			], $marke);
 		} catch (Fehler $e) {
 			if ($e->kuerzel === 'neue_fassung') {
@@ -161,7 +164,7 @@ class TeilnahmeController extends Controller {
 			'name' => $name,
 			'zusatz' => $zusatz,
 			'zusatz_frage' => $frage,
-			'zeit' => gmdate('Y-m-d H:i', $erg['eintrag']['zeit']) . ' UTC',
+			'zeit' => $this->datum->formatDateTime($erg['eintrag']['zeit'], 'long', 'short', new \DateTimeZone('UTC'), $l) . ' UTC',
 			// keine laufende Nummer: sie verriete Außenstehenden die Zahl aller Bestätigungen der Firma
 			'pruefwert' => substr($erg['eintrag']['kette'], 0, 16),
 			'richtig' => $erg['richtig'],
@@ -250,12 +253,21 @@ class TeilnahmeController extends Controller {
 		$basis = $this->url->linkToRoute(Application::APP_ID . '.teilnahme.seite', ['token' => $token]);
 		/** @var array{titel: string} $inhalt */
 		$inhalt = $a['inhalt'];
+		$l = $this->l10n($sprache);
+		/** @var int $veroeffentlicht */
+		$veroeffentlicht = $a['veroeffentlicht'];
+		/** @var array{stand: string}|null $paket */
+		$paket = $a['paket'];
+		$utc = new \DateTimeZone('UTC');
 		return $this->seiteAntwort('formular', $sprache, [
 			'titel_seite' => $inhalt['titel'],
 			'ansicht' => $a,
 			'sprachen' => $a['sprachen'],
 			'basis' => $basis,
-			'aktion' => $basis,
+			// Sprungziel: Nach einer Rückfrage (Quiz, fehlender Name) steht die Meldung sonst weit unter dem Text
+			'aktion' => $basis . '#formular',
+			'veroeffentlicht' => $this->datum->formatDate($veroeffentlicht, 'long', $utc, $l),
+			'paket_stand' => $paket === null ? '' : $this->datum->formatDate((int)strtotime($paket['stand'] . ' UTC'), 'long', $utc, $l),
 			'dokument' => $a['datei'] === null ? null : $this->url->linkToRoute(Application::APP_ID . '.teilnahme.dokument', ['token' => $token, 'version' => $version]),
 			'marke' => $this->links->markeNeu($linkId, $version),
 			'zusatz_frage' => Zeile::strOderNull($link, 'zusatz_frage'),

@@ -10,7 +10,7 @@
 		<p class="uw-leise">
 			{{ t('unterweisung', 'Maintained contents with version, date and references. A package is taken over as a draft: check it, add your own details and publish it yourself.') }}
 		</p>
-		<p v-if="pakete !== null && !ohnePlus" class="uw-leise">
+		<p v-if="pakete !== null && !ohnePlus && !fehlende" class="uw-leise">
 			{{ t('unterweisung', 'The server fetches packages once a day.') }}
 			<template v-if="rolle.admin">
 				{{ t('unterweisung', 'You can fetch them now on the Plus page in the administration settings.') }}
@@ -22,12 +22,31 @@
 		</p>
 
 		<NcLoadingIcon v-if="laedt && pakete === null" :size="32" />
-		<PlusHinweis v-else-if="plusFehlt" funktion="pakete" />
+		<template v-else-if="plusFehlt">
+			<ul class="uw-paketnamen">
+				<li v-for="id in PAKETE" :key="id">
+					{{ inhaltName(id) }}
+				</li>
+			</ul>
+			<PlusHinweis funktion="pakete" />
+		</template>
 		<NcNoteCard v-else-if="fehler" type="error" :text="fehler" />
 		<template v-else-if="pakete">
 			<p v-if="pakete.length === 0" class="uw-leise">
 				{{ t('unterweisung', 'No packages are available yet.') }}
 			</p>
+			<NcNoteCard v-if="fehlende" type="warning">
+				<p>{{ t('unterweisung', 'Some packages are not on this server yet. They arrive with the next daily fetch.') }}</p>
+				<template v-if="rolle.admin">
+					<p>{{ t('unterweisung', 'To get them right away, open the Plus page and choose “Update now” under “Maintained content”.') }}</p>
+					<NcButton :href="plusSeiteUrl()" variant="primary" class="uw-paket-knopf">
+						{{ t('unterweisung', 'Plus settings') }}
+					</NcButton>
+				</template>
+				<p v-else>
+					{{ t('unterweisung', 'An administrator can fetch them now on the Plus page in the administration settings.') }}
+				</p>
+			</NcNoteCard>
 			<section v-for="p in pakete" :key="p.id" class="uw-kasten">
 				<div class="uw-zeile uw-zeile--zwischen">
 					<h3>{{ titelVon(p) }}</h3>
@@ -64,9 +83,6 @@
 				<p v-else-if="p.zustand === 'abgelaufen'" class="uw-leise">
 					{{ t('unterweisung', 'This state is too old to be used for new contents. It is updated with the next successful fetch.') }}
 				</p>
-				<p v-else-if="p.zustand === 'keins'" class="uw-leise">
-					{{ t('unterweisung', 'This package has not been fetched yet.') }}
-				</p>
 				<p v-else-if="p.zustand === 'ungueltig'" class="uw-leise">
 					{{ t('unterweisung', 'The stored package failed the signature check and is not used. It is fetched again automatically.') }}
 				</p>
@@ -99,7 +115,7 @@ import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import PlusHinweis from './PlusHinweis.vue'
 import { ApiFehler, api, plusSeiteUrl } from '../api.ts'
-import { inhaltName } from '../plusTexteApp.ts'
+import { inhaltName, PAKETE } from '../plusTexteApp.ts'
 import { useRolle } from '../rolle.ts'
 import { gehe } from '../routen.ts'
 import { fehlerText, paketZustandText, sprachName, tagDatum } from '../texte.ts'
@@ -113,6 +129,8 @@ const arbeitet = ref(false)
 const sprache = reactive<Record<string, string>>({})
 // Ohne Plus gibt es nichts abzurufen: dann nur der Plus-Hinweis, nicht zusätzlich „ruft einmal täglich ab“
 const ohnePlus = computed(() => plusFehlt.value || (pakete.value !== null && pakete.value.length > 0 && pakete.value.every((p) => p.zustand === 'ohne_plus')))
+// Noch nicht abgerufen (frisch nach dem Start von Plus): oben sagen, wie die Pakete kommen
+const fehlende = computed(() => (pakete.value ?? []).some((p) => p.zustand === 'keins'))
 const eigene = getLanguage().split(/[-_]/)[0]
 
 function nutzbar(p: Paket): boolean {
@@ -168,3 +186,15 @@ async function uebernehmen(p: Paket): Promise<void> {
 
 onMounted(laden)
 </script>
+
+<style scoped>
+.uw-paketnamen {
+	list-style: disc;
+	padding-inline-start: calc(var(--default-grid-baseline) * 6);
+	margin-block: calc(var(--default-grid-baseline) * 3);
+}
+
+.uw-paket-knopf {
+	margin-block-start: calc(var(--default-grid-baseline) * 2);
+}
+</style>

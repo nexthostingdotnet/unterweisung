@@ -52,6 +52,13 @@
 				</a>
 			</nav>
 
+			<NcNoteCard v-if="inhalt.status === 'aktiv' && inhalt.gruppen.length === 0" type="info">
+				<p>{{ t('unterweisung', 'This content is published but not assigned to any group yet. It does not appear under “My briefings” for anyone.') }}</p>
+				<p v-if="tab !== 'zuweisung'">
+					<a :href="hashVon({ seite: 'inhalt', id: inhalt.id, tab: 'zuweisung' })" class="uw-link">{{ t('unterweisung', 'Assign groups') }}</a>
+				</p>
+			</NcNoteCard>
+
 			<InhaltEditor v-if="tab === 'inhalt'" :inhalt="inhalt" @aktualisiert="(v) => inhalt = v" />
 			<InhaltZuweisung v-else-if="tab === 'zuweisung'" :inhalt="inhalt" @aktualisiert="(v) => inhalt = v" />
 			<InhaltLinks v-else :inhalt="inhalt" />
@@ -77,6 +84,7 @@ import { api } from '../api.ts'
 import { fragen } from '../frage.ts'
 import { gehe, hashVon } from '../routen.ts'
 import { datum, fehlerText } from '../texte.ts'
+import { wacheAufheben } from '../ungespeichert.ts'
 
 const props = defineProps<{ id: number, tab: InhaltTab }>()
 
@@ -135,6 +143,7 @@ async function loeschen(): Promise<void> {
 	arbeitet.value = true
 	try {
 		await api('delete', 'inhalte/' + props.id)
+		wacheAufheben()
 		showSuccess(t('unterweisung', 'Content deleted.'))
 		gehe({ seite: 'inhalte' })
 	} catch (e) {

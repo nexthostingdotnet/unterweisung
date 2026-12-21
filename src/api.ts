@@ -130,7 +130,7 @@ export interface Ansicht {
 		quiz: QuizFrage[]
 	}
 	datei: { name: string, mime: string, groesse: number } | null
-	paket: { version: string, stand: string, norm: string[], hinweis: string } | null
+	paket: { version: string, stand: string, norm: string[] } | null
 	quiz_mindest: number
 	zugewiesen: boolean
 }
@@ -197,6 +197,8 @@ export interface InhaltKurz {
 	geaendert: number
 	zaehler?: { erledigt: number, offen: number, ueberfaellig: number } | null
 	gruppen?: string[]
+	/** Anzeigename je Gruppen-ID */
+	gruppen_namen?: Record<string, string>
 }
 
 /** GET/PUT /api/inhalte/{id} (InhaltDienst::voll) */
@@ -287,6 +289,7 @@ export interface Nachweis {
 /** GET/PUT /api/einstellungen */
 export interface AppEinstellungen {
 	verwalter_gruppen: string[]
+	gruppen_namen?: Record<string, string>
 	anker_an: boolean
 	erinnerungen_an: boolean
 	darf_aendern: boolean

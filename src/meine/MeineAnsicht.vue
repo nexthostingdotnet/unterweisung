@@ -50,7 +50,7 @@
 
 			<p v-if="ansicht.datei" class="uw-ansicht__datei">
 				<NcButton :href="dokumentUrl" target="_blank" rel="noopener noreferrer">
-					{{ t('unterweisung', 'Open document: {name}', { name: ansicht.datei.name }) }}
+					{{ t('unterweisung', 'Open document: {name}', { name: ansicht.datei.name }, ROH) }}
 				</NcButton>
 				<span class="uw-leise">{{ groesse(ansicht.datei.groesse) }}</span>
 			</p>
@@ -58,9 +58,8 @@
 			<aside v-if="ansicht.paket" class="uw-ansicht__paket uw-leise">
 				<p>{{ t('unterweisung', 'Content package version {version}, as of {stand}', { version: ansicht.paket.version, stand: tagDatum(ansicht.paket.stand) }) }}</p>
 				<p v-if="ansicht.paket.norm.length">
-					{{ t('unterweisung', 'References: {liste}', { liste: ansicht.paket.norm.join('; ') }) }}
+					{{ t('unterweisung', 'References: {liste}', { liste: ansicht.paket.norm.join('; ') }, ROH) }}
 				</p>
-				<TextBloecke v-if="ansicht.paket.hinweis" :text="ansicht.paket.hinweis" />
 			</aside>
 
 			<form v-if="ansicht.zugewiesen && !bestaetigtDiese && !quittung" class="uw-ansicht__form" @submit.prevent="absenden">
@@ -147,7 +146,7 @@ import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import TextBloecke from '../components/TextBloecke.vue'
 import { ApiFehler, api, appUrl } from '../api.ts'
 import { falscheLeeren, leereAuswahl, offeneFragen, waehlen } from '../quiz.ts'
-import { datum, datumZeit, fehlerText, groesse, sprachName, tagDatum } from '../texte.ts'
+import { datum, datumZeit, fehlerText, groesse, ROH, sprachName, tagDatum } from '../texte.ts'
 
 const props = defineProps<{
 	id: number

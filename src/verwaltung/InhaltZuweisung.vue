@@ -8,7 +8,10 @@
 	<div>
 		<section class="uw-kasten">
 			<h3>{{ t('unterweisung', 'Assigned groups') }}</h3>
-			<GruppenWahl v-model="gruppen" :label="t('unterweisung', 'Groups that have to confirm this content')" :disabled="arbeitet" />
+			<GruppenWahl v-model="gruppen"
+				:label="t('unterweisung', 'Groups that have to confirm this content')"
+				:anfangsnamen="inhalt.gruppen_namen"
+				:disabled="arbeitet" />
 			<p class="uw-leise">
 				{{ t('unterweisung', 'All members of these groups see the content under “My briefings” once it is published, and are reminded until they confirm.') }}
 			</p>
@@ -151,7 +154,7 @@ import type { InhaltVoll, Stand } from '../api.ts'
 
 import { showError, showSuccess } from '@nextcloud/dialogs'
 import { t } from '@nextcloud/l10n'
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
@@ -160,6 +163,8 @@ import GruppenWahl from '../components/GruppenWahl.vue'
 import StatusMarke from '../components/StatusMarke.vue'
 import { api, appUrl } from '../api.ts'
 import { datum, datumZeit, fehlerText } from '../texte.ts'
+import { waehlenLassen } from '../frage.ts'
+import { bewachen } from '../ungespeichert.ts'
 
 const props = defineProps<{ inhalt: InhaltVoll }>()
 const emit = defineEmits<{ aktualisiert: [inhalt: InhaltVoll] }>()
@@ -209,19 +214,39 @@ async function standLaden(): Promise<void> {
 	}
 }
 
-async function speichern(): Promise<void> {
+async function speichern(): Promise<boolean> {
 	arbeitet.value = true
 	try {
 		const v = await api<InhaltVoll>('put', 'inhalte/' + props.inhalt.id + '/gruppen', { gruppen: gruppen.value })
 		showSuccess(t('unterweisung', 'Assignment saved.'))
 		emit('aktualisiert', v)
 		await standLaden()
+		return true
 	} catch (e) {
 		showError(fehlerText(e))
+		return false
 	} finally {
 		arbeitet.value = false
 	}
 }
+
+/** Auswahl ist schnell getroffen und das Speichern vergessen: beim Verlassen nachfragen. */
+async function darfWeg(): Promise<boolean> {
+	const wahl = await waehlenLassen(
+		t('unterweisung', 'Unsaved changes'),
+		t('unterweisung', 'The selected groups have not been saved yet. Save them before you leave?'),
+		t('unterweisung', 'Save assignment'),
+		t('unterweisung', 'Discard changes'),
+	)
+	return wahl === 'nein' || (wahl === 'ja' && await speichern())
+}
+
+let wacheAus: (() => void) | null = null
+watch(geaendert, (an) => {
+	wacheAus?.()
+	wacheAus = an ? bewachen(darfWeg) : null
+})
+onBeforeUnmount(() => wacheAus?.())
 
 watch(() => props.inhalt.gruppen, (g) => {
 	gruppen.value = [...g]

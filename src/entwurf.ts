@@ -46,6 +46,13 @@ export function entwurfAus(d: Partial<EntwurfDaten> | null | undefined): Entwurf
 	return { standard, sprachen, datei: d?.datei ?? null, paket: d?.paket ?? null }
 }
 
+/** Stellen in eckigen Klammern (Platzhalter der Vorlagen), über alle Sprachen gezählt. */
+export function luecken(d: EntwurfDaten): number {
+	return Object.values(d.sprachen)
+		.flatMap((s) => [s.titel, s.einleitung, ...s.abschnitte.flatMap((a) => [a.titel, a.text])])
+		.reduce((summe, text) => summe + (text.match(/\[[^[\]]+\]/g)?.length ?? 0), 0)
+}
+
 /** Neue Sprache als Kopie der Standardsprache (zum Übersetzen). */
 export function spracheHinzufuegen(d: EntwurfDaten, code: string): EntwurfDaten {
 	if (d.sprachen[code] || Object.keys(d.sprachen).length >= MAX_SPRACHEN) {

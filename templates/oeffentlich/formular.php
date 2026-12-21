@@ -5,10 +5,12 @@ declare(strict_types=1);
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+use OCA\Unterweisung\Service\Daten;
+
 /** @var array<string, mixed> $_ */
 /** @var \OCP\IL10N $l */
 $l = $_['l'];
-/** @var array{id: int, version: int, hash: string, veroeffentlicht: int, sprache: string, sprachen: list<string>, inhalt: array{titel: string, einleitung: string, abschnitte: list<array{titel: string, text: string}>, quiz: list<array{frage: string, antworten: list<string>, mehrfach: bool}>}, datei: array{name: string, mime: string, groesse: int}|null, paket: array{version: string, stand: string, norm: list<string>, hinweis: string}|null, quiz_mindest: int} $a */
+/** @var array{id: int, version: int, hash: string, veroeffentlicht: int, sprache: string, sprachen: list<string>, inhalt: array{titel: string, einleitung: string, abschnitte: list<array{titel: string, text: string}>, quiz: list<array{frage: string, antworten: list<string>, mehrfach: bool}>}, datei: array{name: string, mime: string, groesse: int}|null, paket: array{version: string, stand: string, norm: list<string>}|null, quiz_mindest: int} $a */
 $a = $_['ansicht'];
 /** @var array<string, mixed> $e */
 $e = $_['eingabe'];
@@ -26,6 +28,24 @@ $gewaehlt = static function (int $frage, int $antwort) use ($alt): bool {
 	}
 	return false;
 };
+// Absätze und Aufzählungen wie in der App (src/texte.ts, bloecke); nur Text, nie HTML
+$bloecke = static function (string $text): void {
+	foreach (Daten::bloecke($text) as $b) {
+		if ($b['art'] === 'absatz') {
+			echo '<p class="uw-text">';
+			p($b['text']);
+			echo '</p>';
+			continue;
+		}
+		echo '<ul class="uw-liste">';
+		foreach ($b['punkte'] as $punkt) {
+			echo '<li>';
+			p($punkt);
+			echo '</li>';
+		}
+		echo '</ul>';
+	}
+};
 $meldungen = [
 	'marke' => $l->t('The form has expired. Please check your entries and send it again.'),
 	'doppelt' => $l->t('This form has already been sent. If you want to confirm again, please reload the page.'),
@@ -41,16 +61,16 @@ print_unescaped($this->inc('oeffentlich/_kopf'));
 	<article class="uw-artikel">
 		<h1><?php p($a['inhalt']['titel']); ?></h1>
 		<p class="uw-leise">
-			<?php p($l->t('Version %1$s, published %2$s', [(string)$a['version'], gmdate('Y-m-d', $a['veroeffentlicht'])])); ?>
+			<?php p($l->t('Version %1$s, published %2$s', [(string)$a['version'], (string)$_['veroeffentlicht']])); ?>
 			<?php if ($a['paket'] !== null): ?>
-				· <?php p($l->t('Status: %s', [$a['paket']['stand']])); ?>
+				· <?php p($l->t('As of')); ?> <?php p((string)$_['paket_stand']); ?>
 				<?php if ($a['paket']['norm'] !== []): ?>
 					· <?php p($l->t('References: %s', [implode(', ', $a['paket']['norm'])])); ?>
 				<?php endif; ?>
 			<?php endif; ?>
 		</p>
 		<?php if ($a['inhalt']['einleitung'] !== ''): ?>
-			<p class="uw-text uw-einleitung"><?php p($a['inhalt']['einleitung']); ?></p>
+			<div class="uw-einleitung"><?php $bloecke($a['inhalt']['einleitung']); ?></div>
 		<?php endif; ?>
 		<?php if ($_['dokument'] !== null && $a['datei'] !== null): ?>
 			<p class="uw-dokument">
@@ -63,15 +83,12 @@ print_unescaped($this->inc('oeffentlich/_kopf'));
 				<?php if ($abschnitt['titel'] !== ''): ?>
 					<h2><?php p($abschnitt['titel']); ?></h2>
 				<?php endif; ?>
-				<p class="uw-text"><?php p($abschnitt['text']); ?></p>
+				<?php $bloecke($abschnitt['text']); ?>
 			</section>
 		<?php endforeach; ?>
-		<?php if ($a['paket'] !== null && $a['paket']['hinweis'] !== ''): ?>
-			<p class="uw-hinweis uw-text"><?php p($a['paket']['hinweis']); ?></p>
-		<?php endif; ?>
 	</article>
 
-	<form class="uw-formular" method="post" action="<?php p((string)$_['aktion']); ?>" novalidate>
+	<form id="formular" class="uw-formular" method="post" action="<?php p((string)$_['aktion']); ?>">
 		<h2><?php p($quiz === [] ? $l->t('Confirm') : $l->t('Questions and confirmation')); ?></h2>
 		<?php if ($fehler === 'quiz'): ?>
 			<div class="uw-meldung uw-meldung--fehler" role="alert">

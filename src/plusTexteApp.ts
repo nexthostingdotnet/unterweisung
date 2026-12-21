@@ -13,6 +13,9 @@ export {
 	INHALTE_AENDERUNGEN, inhaltZustand, STORE_BEWERTUNG, tageBis,
 } from './lizenz/plusTexte.ts'
 
+/** Pakete dieser App (wie PaketQuelle::PAKETE), damit die Paketseite auch ohne Plus zeigt, was es gibt. */
+export const PAKETE = ['it_sicherheit', 'phishing', 'datenschutz', 'nis2_leitung']
+
 /** Anzeigename eines Inhaltspakets; unbekannte Schlüssel bleiben roh. */
 export function inhaltName(paket: string): string {
 	switch (paket) {

@@ -14,7 +14,6 @@
 	--uw-akzent-text: #fff;
 	--uw-fehler: #b3261e;
 	--uw-fehler-grund: #fdecea;
-	--uw-hinweis-grund: #eef3fb;
 	--uw-ok-grund: #e7f3ea;
 	--uw-fokus: #f2b705;
 	color-scheme: light dark;
@@ -31,7 +30,6 @@
 		--uw-akzent-text: #0c1a2e;
 		--uw-fehler: #ffb4ab;
 		--uw-fehler-grund: #3b1714;
-		--uw-hinweis-grund: #1a2433;
 		--uw-ok-grund: #15301d;
 	}
 }
@@ -153,15 +151,14 @@ h2 {
 	overflow-wrap: anywhere;
 }
 
-.uw-leise {
-	color: var(--uw-leise);
-	font-size: 0.9375rem;
+.uw-liste {
+	margin: 0 0 1em;
+	padding-inline-start: 1.5em;
+	overflow-wrap: anywhere;
 }
 
-.uw-hinweis {
-	background: var(--uw-hinweis-grund);
-	border-radius: 8px;
-	padding: 12px 16px;
+.uw-leise {
+	color: var(--uw-leise);
 	font-size: 0.9375rem;
 }
 

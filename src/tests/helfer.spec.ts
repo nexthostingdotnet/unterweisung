@@ -3,7 +3,7 @@
 //
 // Navigation über den Hash, Entwurfs-Helfer (Sprachen, Antworten, Reihenfolge) und Link-Eingaben.
 import { describe, expect, it } from 'vitest'
-import { antwortEntfernen, entwurfAus, richtigSetzen, spracheEntfernen, spracheHinzufuegen, verschieben } from '../entwurf.ts'
+import { antwortEntfernen, entwurfAus, luecken, richtigSetzen, spracheEntfernen, spracheHinzufuegen, verschieben } from '../entwurf.ts'
 import { linkDaten, tagZuZeit, zeitZuTag } from '../links.ts'
 import { hashVon, routeAus } from '../routen.ts'
 
@@ -69,6 +69,12 @@ describe('entwurf', () => {
 		expect(verschieben([1, 2, 3], 2, 1)).toEqual([1, 2, 3])
 	})
 
+	it('zählt Platzhalter in eckigen Klammern über alle Sprachen', () => {
+		expect(luecken(basis)).toBe(0)
+		const d = spracheHinzufuegen(entwurfAus({ ...basis, sprachen: { de: { ...basis.sprachen.de, titel: 'T: [Bereich]', abschnitte: [{ titel: '', text: 'Notruf: [Nummer]\nOrt: [Ort]' }] } } }), 'en')
+		expect(luecken(d)).toBe(6)
+	})
+
 	it('entwurfAus ergänzt Fehlendes', () => {
 		expect(entwurfAus(null)).toEqual({ standard: 'en', sprachen: { en: { titel: '', einleitung: '', abschnitte: [], quiz: [] } }, datei: null, paket: null })
 	})
@@ -88,5 +94,7 @@ describe('links', () => {
 		expect(linkDaten({ bezeichnung: ' Empfang ', zusatz_frage: ' Firma ', bis: '', max: '', drossel_10min: '', drossel_tag: '' })).toEqual({ bezeichnung: 'Empfang', zusatz_frage: 'Firma', gueltig_bis: null, max_teilnahmen: 100, drossel_10min: 30, drossel_tag: 200 })
 		expect(linkDaten({ bezeichnung: 'x', zusatz_frage: '', bis: '', max: '25', drossel_10min: 80, drossel_tag: '900' })).toMatchObject({ max_teilnahmen: 25, drossel_10min: 80, drossel_tag: 900 })
 		expect(linkDaten({ bezeichnung: 'x', zusatz_frage: '', bis: '', max: -3, drossel_10min: 0, drossel_tag: 0 }).max_teilnahmen).toBe(100)
+		// nur die 10-Minuten-Grenze erhöht: die Tagesgrenze zieht mit
+		expect(linkDaten({ bezeichnung: 'x', zusatz_frage: '', bis: '', max: 500, drossel_10min: 300, drossel_tag: 200 })).toMatchObject({ drossel_10min: 300, drossel_tag: 300 })
 	})
 })

@@ -10,19 +10,19 @@
 		"_Answer the question. At least {prozent} % must be correct._::_Answer all %n questions. At least {prozent} % must be correct._": {
 			"plural": true,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:72"
+				"src/meine/MeineAnsicht.vue:71"
 			]
 		},
 		"_Every month_::_Every %n months_": {
 			"plural": true,
 			"fundstellen": [
-				"src/texte.ts:85"
+				"src/texte.ts:91"
 			]
 		},
 		"_Every year_::_Every %n years_": {
 			"plural": true,
 			"fundstellen": [
-				"src/texte.ts:83"
+				"src/texte.ts:89"
 			]
 		},
 		"_The chain is complete: %n entry checked._::_The chain is complete: %n entries checked._": {
@@ -31,28 +31,34 @@
 				"src/verwaltung/NachweisSeite.vue:20"
 			]
 		},
+		"_The text still contains %n passage in square brackets to fill in._::_The text still contains %n passages in square brackets to fill in._": {
+			"plural": true,
+			"fundstellen": [
+				"src/verwaltung/InhaltEditor.vue:367"
+			]
+		},
 		"(answer {nr})": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:129"
+				"src/verwaltung/InhaltEditor.vue:130"
 			]
 		},
 		"{datum} (version {version})": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:72"
+				"src/verwaltung/InhaltZuweisung.vue:75"
 			]
 		},
 		"{richtig} of {gesamt} answers were correct. At least {prozent} % are needed.": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:112"
+				"src/meine/MeineAnsicht.vue:111"
 			]
 		},
 		"%1$s of %2$s answers are correct. At least %3$s %% are needed. Please read the marked questions again and correct your answers.": {
 			"plural": false,
 			"fundstellen": [
-				"templates/oeffentlich/formular.php:78"
+				"templates/oeffentlich/formular.php:95"
 			]
 		},
 		"%1$s of %2$s correct": {
@@ -64,31 +70,31 @@
 		"A content can have up to 50 links.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:155"
+				"src/texte.ts:161"
 			]
 		},
 		"A new language starts as a copy of the default language. Translate it before publishing. Participants see their own language if available, otherwise the default language.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:67"
+				"src/verwaltung/InhaltEditor.vue:68"
 			]
 		},
 		"A new version was published in the meantime. Please read it again.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:125"
+				"src/texte.ts:131"
 			]
 		},
 		"A newer state could not be fetched yet. This state stays usable.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PaketListe.vue:62"
+				"src/verwaltung/PaketListe.vue:81"
 			]
 		},
 		"A skeleton to fill in with the results of your own risk assessment. Replace every passage in square brackets before publishing.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltListe.vue:141"
+				"src/verwaltung/InhaltListe.vue:147"
 			]
 		},
 		"Account": {
@@ -101,13 +107,13 @@
 		"account disabled": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:64"
+				"src/verwaltung/InhaltZuweisung.vue:67"
 			]
 		},
 		"Actions": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:103"
+				"src/verwaltung/InhaltZuweisung.vue:106"
 			]
 		},
 		"Activate again": {
@@ -119,7 +125,7 @@
 		"Active": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:71"
+				"src/texte.ts:77"
 			]
 		},
 		"active participants": {
@@ -131,31 +137,31 @@
 		"Add": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:60"
+				"src/verwaltung/InhaltEditor.vue:61"
 			]
 		},
 		"Add answer": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:144"
+				"src/verwaltung/InhaltEditor.vue:145"
 			]
 		},
 		"Add language": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:53"
+				"src/verwaltung/InhaltEditor.vue:54"
 			]
 		},
 		"Add question": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:158"
+				"src/verwaltung/InhaltEditor.vue:159"
 			]
 		},
 		"Add section": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:104"
+				"src/verwaltung/InhaltEditor.vue:105"
 			]
 		},
 		"Additional information": {
@@ -173,7 +179,7 @@
 		"All changes saved": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:217"
+				"src/verwaltung/InhaltEditor.vue:218"
 			]
 		},
 		"All confirmations (CSV)": {
@@ -185,13 +191,14 @@
 		"All members of these groups see the content under “My briefings” once it is published, and are reminded until they confirm.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:13"
+				"src/verwaltung/InhaltZuweisung.vue:16"
 			]
 		},
 		"An administrator can fetch them now on the Plus page in the administration settings.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PaketListe.vue:20"
+				"src/verwaltung/PaketListe.vue:20",
+				"src/verwaltung/PaketListe.vue:47"
 			]
 		},
 		"Anchor created.": {
@@ -209,7 +216,7 @@
 		"Anchor the chain of confirmations once a day (needs Plus)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/EinstellungenSeite.vue:35"
+				"src/verwaltung/EinstellungenSeite.vue:36"
 			]
 		},
 		"Anchoring …": {
@@ -227,7 +234,7 @@
 		"Answer {nr}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:123"
+				"src/verwaltung/InhaltEditor.vue:124"
 			]
 		},
 		"Anyone who has the link can confirm. Share it only with the people concerned and switch it off when it is no longer needed.": {
@@ -240,31 +247,31 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/InhaltSeite.vue:34",
-				"src/verwaltung/InhaltSeite.vue:111"
+				"src/verwaltung/InhaltSeite.vue:119"
 			]
 		},
 		"Archive content": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltSeite.vue:109"
+				"src/verwaltung/InhaltSeite.vue:117"
 			]
 		},
 		"Archived": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:72"
+				"src/texte.ts:78"
 			]
 		},
 		"Archived content cannot be changed. Activate it again first.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:141"
+				"src/texte.ts:147"
 			]
 		},
 		"Archived content is no longer shown to participants and no reminders are sent. Confirmations already given are kept.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltSeite.vue:110"
+				"src/verwaltung/InhaltSeite.vue:118"
 			]
 		},
 		"Areas of this content": {
@@ -276,13 +283,20 @@
 		"As of": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PaketListe.vue:45"
+				"src/verwaltung/PaketListe.vue:64",
+				"templates/oeffentlich/formular.php:66"
 			]
 		},
 		"Assign briefings, trainings and policies to groups and record who confirmed what and when": {
 			"plural": false,
 			"fundstellen": [
 				"appinfo/info.xml:11"
+			]
+		},
+		"Assign groups": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/InhaltSeite.vue:58"
 			]
 		},
 		"Assigned groups": {
@@ -294,13 +308,13 @@
 		"Assignment and status": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltSeite.vue:90"
+				"src/verwaltung/InhaltSeite.vue:98"
 			]
 		},
 		"Assignment saved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:216"
+				"src/verwaltung/InhaltZuweisung.vue:221"
 			]
 		},
 		"At most per 10 minutes": {
@@ -318,7 +332,7 @@
 		"Attach": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:371"
+				"src/verwaltung/InhaltEditor.vue:393"
 			]
 		},
 		"Back to contents": {
@@ -349,21 +363,21 @@
 		"Cancel": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:124",
+				"src/App.vue:125",
 				"src/verwaltung/InhaltLinks.vue:70"
 			]
 		},
 		"Cancel entry": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:119",
-				"src/verwaltung/InhaltZuweisung.vue:136"
+				"src/verwaltung/InhaltZuweisung.vue:122",
+				"src/verwaltung/InhaltZuweisung.vue:139"
 			]
 		},
 		"Cancel this entry, for example because the name is made up? The entry stays in the record; a cancellation with your name and the reason is added. Cancelled entries do not count as participants.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:131"
+				"src/verwaltung/InhaltZuweisung.vue:134"
 			]
 		},
 		"Cancellation": {
@@ -375,7 +389,7 @@
 		"Cancelled": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:114"
+				"src/verwaltung/InhaltZuweisung.vue:117"
 			]
 		},
 		"Cancelled by entry": {
@@ -417,40 +431,40 @@
 		"Choose …": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:55"
+				"src/verwaltung/InhaltEditor.vue:56"
 			]
 		},
 		"Choose a document": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:368"
+				"src/verwaltung/InhaltEditor.vue:390"
 			]
 		},
 		"Choose document from Files": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:203"
+				"src/verwaltung/InhaltEditor.vue:204"
 			]
 		},
 		"Confirm": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:124",
-				"templates/oeffentlich/formular.php:75",
-				"templates/oeffentlich/formular.php:125"
+				"src/meine/MeineAnsicht.vue:123",
+				"templates/oeffentlich/formular.php:92",
+				"templates/oeffentlich/formular.php:142"
 			]
 		},
 		"Confirmation recorded": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Controller/TeilnahmeController.php:158",
+				"lib/Controller/TeilnahmeController.php:161",
 				"templates/oeffentlich/quittung.php:14"
 			]
 		},
 		"Confirmation saved on {zeit} (entry no. {seq}).": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:129"
+				"src/meine/MeineAnsicht.vue:128"
 			]
 		},
 		"Confirmations always refer to one published version. Saving changes only the draft. Publishing creates version {version}; everyone assigned then has to confirm again.": {
@@ -462,13 +476,13 @@
 		"Confirmations without account": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:85"
+				"src/verwaltung/InhaltZuweisung.vue:88"
 			]
 		},
 		"Confirmed": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:97"
+				"src/verwaltung/InhaltZuweisung.vue:100"
 			]
 		},
 		"Confirmed at": {
@@ -499,26 +513,26 @@
 			"plural": false,
 			"fundstellen": [
 				"lib/Service/ExportDienst.php:56",
-				"src/verwaltung/InhaltSeite.vue:89",
+				"src/verwaltung/InhaltSeite.vue:97",
 				"templates/oeffentlich/quittung.php:18"
 			]
 		},
 		"Content archived.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltSeite.vue:118"
+				"src/verwaltung/InhaltSeite.vue:126"
 			]
 		},
 		"Content deleted.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltSeite.vue:138"
+				"src/verwaltung/InhaltSeite.vue:147"
 			]
 		},
 		"Content is active again.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltSeite.vue:118"
+				"src/verwaltung/InhaltSeite.vue:126"
 			]
 		},
 		"Content package": {
@@ -536,7 +550,7 @@
 		"content packages": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:101"
+				"src/texte.ts:107"
 			]
 		},
 		"Content packages": {
@@ -562,13 +576,13 @@
 		"Correct": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:128"
+				"src/verwaltung/InhaltEditor.vue:129"
 			]
 		},
 		"Create": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltListe.vue:76"
+				"src/verwaltung/InhaltListe.vue:82"
 			]
 		},
 		"Create a briefing or policy below, start from a template or use a content package.": {
@@ -580,7 +594,7 @@
 		"Create from template": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltListe.vue:96"
+				"src/verwaltung/InhaltListe.vue:102"
 			]
 		},
 		"Create link": {
@@ -598,25 +612,25 @@
 		"Current": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:90"
+				"src/texte.ts:96"
 			]
 		},
 		"Data protection": {
 			"plural": false,
 			"fundstellen": [
-				"src/plusTexteApp.ts:21"
+				"src/plusTexteApp.ts:24"
 			]
 		},
 		"Deadline": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:50"
+				"src/verwaltung/InhaltZuweisung.vue:53"
 			]
 		},
 		"Deadline in days": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:172"
+				"src/verwaltung/InhaltEditor.vue:173"
 			]
 		},
 		"Deadline was {datum}": {
@@ -628,19 +642,19 @@
 		"default": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:38"
+				"src/verwaltung/InhaltEditor.vue:39"
 			]
 		},
 		"Default language": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:47"
+				"src/verwaltung/InhaltEditor.vue:48"
 			]
 		},
 		"Default language of the draft": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PaketListe.vue:77"
+				"src/verwaltung/PaketListe.vue:93"
 			]
 		},
 		"Delete": {
@@ -649,13 +663,13 @@
 				"src/verwaltung/InhaltLinks.vue:85",
 				"src/verwaltung/InhaltLinks.vue:223",
 				"src/verwaltung/InhaltSeite.vue:40",
-				"src/verwaltung/InhaltSeite.vue:130"
+				"src/verwaltung/InhaltSeite.vue:138"
 			]
 		},
 		"Delete content": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltSeite.vue:128"
+				"src/verwaltung/InhaltSeite.vue:136"
 			]
 		},
 		"Delete link": {
@@ -664,22 +678,29 @@
 				"src/verwaltung/InhaltLinks.vue:221"
 			]
 		},
+		"Discard changes": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/InhaltEditor.vue:303",
+				"src/verwaltung/InhaltZuweisung.vue:239"
+			]
+		},
 		"Document": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:194"
+				"src/verwaltung/InhaltEditor.vue:195"
 			]
 		},
 		"Document attached to the draft.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:384"
+				"src/verwaltung/InhaltEditor.vue:406"
 			]
 		},
 		"Document removed from the draft.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:395"
+				"src/verwaltung/InhaltEditor.vue:417"
 			]
 		},
 		"Documentation": {
@@ -692,20 +713,20 @@
 		"Done": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:68"
+				"src/texte.ts:74"
 			]
 		},
 		"Done / open / overdue": {
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/InhaltListe.vue:36",
-				"src/verwaltung/InhaltListe.vue:52"
+				"src/verwaltung/InhaltListe.vue:58"
 			]
 		},
 		"Done: {erledigt}, open: {offen}, overdue: {ueberfaellig}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:31"
+				"src/verwaltung/InhaltZuweisung.vue:34"
 			]
 		},
 		"Download documentation (ZIP)": {
@@ -723,13 +744,13 @@
 		"Draft": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:70"
+				"src/texte.ts:76"
 			]
 		},
 		"Draft created. Check it, assign groups and publish it.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PaketListe.vue:160"
+				"src/verwaltung/PaketListe.vue:178"
 			]
 		},
 		"Due by %s": {
@@ -753,13 +774,13 @@
 		"Entry cancelled.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:188"
+				"src/verwaltung/InhaltZuweisung.vue:193"
 			]
 		},
 		"Error: {code}": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:160"
+				"src/texte.ts:166"
 			]
 		},
 		"Every confirmation is stored as an entry in a chain: each entry contains a checksum of the one before. Changing or removing an entry afterwards breaks the chain and shows up in this check.": {
@@ -771,13 +792,13 @@
 		"Every language needs an introduction, a section or a document before publishing.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:135"
+				"src/texte.ts:141"
 			]
 		},
 		"Expired": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:92"
+				"src/texte.ts:98"
 			]
 		},
 		"Export": {
@@ -789,13 +810,13 @@
 		"Export confirmations (CSV)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:24"
+				"src/verwaltung/InhaltZuweisung.vue:27"
 			]
 		},
 		"Extra answer": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:94"
+				"src/verwaltung/InhaltZuweisung.vue:97"
 			]
 		},
 		"Extra question (optional, for example “Company”)": {
@@ -813,7 +834,7 @@
 		"Failed the check": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:95"
+				"src/texte.ts:101"
 			]
 		},
 		"From content package": {
@@ -831,8 +852,8 @@
 		"Get current package state": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:27",
-				"src/verwaltung/InhaltEditor.vue:401"
+				"src/verwaltung/InhaltEditor.vue:28",
+				"src/verwaltung/InhaltEditor.vue:423"
 			]
 		},
 		"Groups": {
@@ -844,7 +865,7 @@
 		"Groups that have to confirm this content": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:11"
+				"src/verwaltung/InhaltZuweisung.vue:12"
 			]
 		},
 		"Hide QR code": {
@@ -856,32 +877,32 @@
 		"I have read and understood the content.": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:118",
-				"templates/oeffentlich/formular.php:123"
+				"src/meine/MeineAnsicht.vue:117",
+				"templates/oeffentlich/formular.php:140"
 			]
 		},
 		"Introduction": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:75"
+				"src/verwaltung/InhaltEditor.vue:76"
 			]
 		},
 		"It refers to version {version} of this content.": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:130"
+				"src/meine/MeineAnsicht.vue:129"
 			]
 		},
 		"IT security": {
 			"plural": false,
 			"fundstellen": [
-				"src/plusTexteApp.ts:19"
+				"src/plusTexteApp.ts:22"
 			]
 		},
 		"Keep entry": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:139"
+				"src/verwaltung/InhaltZuweisung.vue:142"
 			]
 		},
 		"Language": {
@@ -889,23 +910,23 @@
 			"fundstellen": [
 				"lib/Service/ExportDienst.php:56",
 				"src/meine/MeineAnsicht.vue:22",
-				"src/verwaltung/InhaltListe.vue:70",
+				"src/verwaltung/InhaltListe.vue:76",
 				"templates/oeffentlich/_kopf.php:32"
 			]
 		},
 		"Language to edit": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:32"
+				"src/verwaltung/InhaltEditor.vue:33"
 			]
 		},
 		"Languages": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:44",
+				"src/verwaltung/InhaltEditor.vue:45",
 				"src/verwaltung/InhaltListe.vue:30",
-				"src/verwaltung/InhaltListe.vue:87",
-				"src/verwaltung/PaketListe.vue:53"
+				"src/verwaltung/InhaltListe.vue:93",
+				"src/verwaltung/PaketListe.vue:72"
 			]
 		},
 		"Last anchor: {datum}, up to entry no. {seq}": {
@@ -917,13 +938,13 @@
 		"Last confirmation": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:53"
+				"src/verwaltung/InhaltZuweisung.vue:56"
 			]
 		},
 		"Last fetched": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PaketListe.vue:57"
+				"src/verwaltung/PaketListe.vue:76"
 			]
 		},
 		"limit {max}": {
@@ -1001,7 +1022,7 @@
 		"Links without account": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltSeite.vue:91"
+				"src/verwaltung/InhaltSeite.vue:99"
 			]
 		},
 		"Maintained content packages with version, date and references, in 8 languages": {
@@ -1043,13 +1064,13 @@
 		"Many people are confirming at the same moment. Please send the form again.": {
 			"plural": false,
 			"fundstellen": [
-				"templates/oeffentlich/formular.php:33"
+				"templates/oeffentlich/formular.php:53"
 			]
 		},
 		"Mark at least one answer as correct.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:140"
+				"src/verwaltung/InhaltEditor.vue:141"
 			]
 		},
 		"Maximum confirmations": {
@@ -1061,15 +1082,15 @@
 		"Move down": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:96",
-				"src/verwaltung/InhaltEditor.vue:150"
+				"src/verwaltung/InhaltEditor.vue:97",
+				"src/verwaltung/InhaltEditor.vue:151"
 			]
 		},
 		"Move up": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:93",
-				"src/verwaltung/InhaltEditor.vue:147"
+				"src/verwaltung/InhaltEditor.vue:94",
+				"src/verwaltung/InhaltEditor.vue:148"
 			]
 		},
 		"My briefings": {
@@ -1083,7 +1104,7 @@
 			"plural": false,
 			"fundstellen": [
 				"lib/Service/ExportDienst.php:55",
-				"src/verwaltung/InhaltZuweisung.vue:91",
+				"src/verwaltung/InhaltZuweisung.vue:94",
 				"templates/oeffentlich/quittung.php:20"
 			]
 		},
@@ -1096,7 +1117,7 @@
 		"Needs Plus": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:93"
+				"src/texte.ts:99"
 			]
 		},
 		"Needs Plus ({funktion}).": {
@@ -1108,7 +1129,7 @@
 		"New content": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltListe.vue:66"
+				"src/verwaltung/InhaltListe.vue:72"
 			]
 		},
 		"New link": {
@@ -1120,13 +1141,13 @@
 		"Next due": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:56"
+				"src/verwaltung/InhaltZuweisung.vue:59"
 			]
 		},
 		"NIS2 training for management": {
 			"plural": false,
 			"fundstellen": [
-				"src/plusTexteApp.ts:22"
+				"src/plusTexteApp.ts:25"
 			]
 		},
 		"No anchor yet.": {
@@ -1144,7 +1165,7 @@
 		"No document attached.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:199"
+				"src/verwaltung/InhaltEditor.vue:200"
 			]
 		},
 		"no end date": {
@@ -1162,43 +1183,43 @@
 		"No one is assigned yet.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:37"
+				"src/verwaltung/InhaltZuweisung.vue:40"
 			]
 		},
 		"No packages are available yet.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PaketListe.vue:29"
+				"src/verwaltung/PaketListe.vue:36"
 			]
 		},
 		"No repetition": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:80"
+				"src/texte.ts:86"
 			]
 		},
 		"Not active": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:69"
+				"src/texte.ts:75"
 			]
 		},
 		"Not correct: {liste}": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:113"
+				"src/meine/MeineAnsicht.vue:112"
 			]
 		},
 		"Not fetched yet": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:94"
+				"src/texte.ts:100"
 			]
 		},
 		"Not found or no access.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:120"
+				"src/texte.ts:126"
 			]
 		},
 		"Not published yet": {
@@ -1210,7 +1231,7 @@
 		"Nothing has changed since the last version.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:142"
+				"src/texte.ts:148"
 			]
 		},
 		"Nothing new since the last anchor.": {
@@ -1228,7 +1249,7 @@
 		"Occupational safety briefing (template)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltListe.vue:136"
+				"src/verwaltung/InhaltListe.vue:142"
 			]
 		},
 		"Off": {
@@ -1258,19 +1279,19 @@
 		"Only PDF, PNG, JPEG, ODT and DOCX files can be attached.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:137"
+				"src/texte.ts:143"
 			]
 		},
 		"Only the most recent entries are shown. The export contains all of them.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:127"
+				"src/verwaltung/InhaltZuweisung.vue:130"
 			]
 		},
 		"Open": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:66"
+				"src/texte.ts:72"
 			]
 		},
 		"Open document: {name}": {
@@ -1282,19 +1303,19 @@
 		"Open document: %s": {
 			"plural": false,
 			"fundstellen": [
-				"templates/oeffentlich/formular.php:57"
+				"templates/oeffentlich/formular.php:77"
 			]
 		},
 		"Optional. A question is answered correctly when exactly the correct answers are chosen. With several correct answers participants see checkboxes.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:111"
+				"src/verwaltung/InhaltEditor.vue:112"
 			]
 		},
 		"Overdue": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:67"
+				"src/texte.ts:73"
 			]
 		},
 		"Overdue: please confirm \"%s\"": {
@@ -1306,7 +1327,7 @@
 		"Page not available": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Controller/TeilnahmeController.php:211",
+				"lib/Controller/TeilnahmeController.php:214",
 				"templates/oeffentlich/fehler.php:13"
 			]
 		},
@@ -1325,14 +1346,14 @@
 		"Participation not possible": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Controller/TeilnahmeController.php:235",
+				"lib/Controller/TeilnahmeController.php:238",
 				"templates/oeffentlich/gesperrt.php:13"
 			]
 		},
 		"participation without an account": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:103"
+				"src/texte.ts:109"
 			]
 		},
 		"Participation without an account by link or QR code": {
@@ -1344,13 +1365,13 @@
 		"Password confirmation was cancelled.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:114"
+				"src/texte.ts:120"
 			]
 		},
 		"PDF, PNG, JPEG, ODT or DOCX up to 25 MB. A copy is stored with the version, so later changes in Files do not change what was confirmed.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:210"
+				"src/verwaltung/InhaltEditor.vue:211"
 			]
 		},
 		"People without an account can read and confirm this content with a link or QR code. They enter their name; an optional extra question (for example “Company”) is asked as well.": {
@@ -1362,49 +1383,49 @@
 		"Person": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:44"
+				"src/verwaltung/InhaltZuweisung.vue:47"
 			]
 		},
 		"Phishing": {
 			"plural": false,
 			"fundstellen": [
-				"src/plusTexteApp.ts:20"
+				"src/plusTexteApp.ts:23"
 			]
 		},
 		"Plain text. An empty line starts a new paragraph, lines starting with “- ” become a list.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:80"
+				"src/verwaltung/InhaltEditor.vue:81"
 			]
 		},
 		"Please answer every question. Missing: {liste}": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:230"
+				"src/meine/MeineAnsicht.vue:229"
 			]
 		},
 		"Please check the link: a name is required, the end date must lie in the future (up to 3 years), the limit up to 100000.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:152"
+				"src/texte.ts:158"
 			]
 		},
 		"Please check the quiz: every question needs text, 2 to 8 answers without empty ones and at least one correct answer.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:134"
+				"src/texte.ts:140"
 			]
 		},
 		"Please check the sections: up to 40, titles up to 200 and texts up to 20000 characters.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:133"
+				"src/texte.ts:139"
 			]
 		},
 		"Please check the settings: deadline 1 to 365 days, pass mark 0 to 100 %.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:139"
+				"src/texte.ts:145"
 			]
 		},
 		"Please confirm by {datum}": {
@@ -1416,27 +1437,27 @@
 		"Please confirm that you have read and understood the content.": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:225",
-				"src/texte.ts:126",
-				"templates/oeffentlich/formular.php:35"
+				"src/meine/MeineAnsicht.vue:224",
+				"src/texte.ts:132",
+				"templates/oeffentlich/formular.php:55"
 			]
 		},
 		"Please enter a title (up to 200 characters) in every language.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:131"
+				"src/texte.ts:137"
 			]
 		},
 		"Please enter your name (at least 2 letters) and answer all required fields.": {
 			"plural": false,
 			"fundstellen": [
-				"templates/oeffentlich/formular.php:34"
+				"templates/oeffentlich/formular.php:54"
 			]
 		},
 		"Please keep between 1 and 12 languages.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:130"
+				"src/texte.ts:136"
 			]
 		},
 		"Please read and confirm \"%s\"": {
@@ -1454,7 +1475,8 @@
 		"Plus settings": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PaketListe.vue:17"
+				"src/verwaltung/PaketListe.vue:17",
+				"src/verwaltung/PaketListe.vue:43"
 			]
 		},
 		"Preview": {
@@ -1478,19 +1500,19 @@
 		"Publish": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:346"
+				"src/verwaltung/InhaltEditor.vue:368"
 			]
 		},
 		"Publish as version {version}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:223"
+				"src/verwaltung/InhaltEditor.vue:224"
 			]
 		},
 		"Publish version {version}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:344"
+				"src/verwaltung/InhaltEditor.vue:366"
 			]
 		},
 		"QR code for the link “{name}”": {
@@ -1502,27 +1524,27 @@
 		"Question": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:116"
+				"src/verwaltung/InhaltEditor.vue:117"
 			]
 		},
 		"Question {nr}": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:82",
-				"src/meine/MeineAnsicht.vue:172",
-				"src/verwaltung/InhaltEditor.vue:114"
+				"src/meine/MeineAnsicht.vue:81",
+				"src/meine/MeineAnsicht.vue:171",
+				"src/verwaltung/InhaltEditor.vue:115"
 			]
 		},
 		"Questions": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:69"
+				"src/meine/MeineAnsicht.vue:68"
 			]
 		},
 		"Questions and confirmation": {
 			"plural": false,
 			"fundstellen": [
-				"templates/oeffentlich/formular.php:75"
+				"templates/oeffentlich/formular.php:92"
 			]
 		},
 		"Quiz": {
@@ -1535,25 +1557,25 @@
 		"Quiz ({sprache})": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:109"
+				"src/verwaltung/InhaltEditor.vue:110"
 			]
 		},
 		"Quiz pass mark in %": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:180"
+				"src/verwaltung/InhaltEditor.vue:181"
 			]
 		},
 		"Reason (optional)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:133"
+				"src/verwaltung/InhaltZuweisung.vue:136"
 			]
 		},
 		"References": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PaketListe.vue:49"
+				"src/verwaltung/PaketListe.vue:68"
 			]
 		},
 		"References: {liste}": {
@@ -1566,105 +1588,107 @@
 		"References: %s": {
 			"plural": false,
 			"fundstellen": [
-				"templates/oeffentlich/formular.php:48"
+				"templates/oeffentlich/formular.php:68"
 			]
 		},
 		"Remind people of open and overdue briefings (Nextcloud notifications)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/EinstellungenSeite.vue:30"
+				"src/verwaltung/EinstellungenSeite.vue:31"
 			]
 		},
 		"Reminders": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/EinstellungenSeite.vue:28"
+				"src/verwaltung/EinstellungenSeite.vue:29"
 			]
 		},
 		"Remove": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:136",
-				"src/verwaltung/InhaltEditor.vue:308"
+				"src/verwaltung/InhaltEditor.vue:137",
+				"src/verwaltung/InhaltEditor.vue:329"
 			]
 		},
 		"Remove {sprache}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:63"
+				"src/verwaltung/InhaltEditor.vue:64"
 			]
 		},
 		"Remove {sprache} with its texts and questions from the draft?": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:307"
+				"src/verwaltung/InhaltEditor.vue:328"
 			]
 		},
 		"Remove answer {nr}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:134"
+				"src/verwaltung/InhaltEditor.vue:135"
 			]
 		},
 		"Remove document": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:206"
+				"src/verwaltung/InhaltEditor.vue:207"
 			]
 		},
 		"Remove language": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:306"
+				"src/verwaltung/InhaltEditor.vue:327"
 			]
 		},
 		"Remove question": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:153"
+				"src/verwaltung/InhaltEditor.vue:154"
 			]
 		},
 		"Remove section": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:99"
+				"src/verwaltung/InhaltEditor.vue:100"
 			]
 		},
 		"Repeat": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:166"
+				"src/verwaltung/InhaltEditor.vue:167"
 			]
 		},
 		"Replace document from Files": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:203"
+				"src/verwaltung/InhaltEditor.vue:204"
 			]
 		},
 		"Replace draft": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:403"
+				"src/verwaltung/InhaltEditor.vue:425"
 			]
 		},
 		"Save": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/EinstellungenSeite.vue:42",
+				"src/verwaltung/EinstellungenSeite.vue:43",
 				"src/verwaltung/InhaltLinks.vue:67"
 			]
 		},
 		"Save assignment": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:16"
+				"src/verwaltung/InhaltZuweisung.vue:19",
+				"src/verwaltung/InhaltZuweisung.vue:238"
 			]
 		},
 		"Save draft": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:220"
+				"src/verwaltung/InhaltEditor.vue:221",
+				"src/verwaltung/InhaltEditor.vue:302"
 			]
 		},
 		"Search groups …": {
@@ -1676,25 +1700,25 @@
 		"Section {nr}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:84"
+				"src/verwaltung/InhaltEditor.vue:85"
 			]
 		},
 		"Section text": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:87"
+				"src/verwaltung/InhaltEditor.vue:88"
 			]
 		},
 		"Section title": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:85"
+				"src/verwaltung/InhaltEditor.vue:86"
 			]
 		},
 		"Sending …": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:124"
+				"src/meine/MeineAnsicht.vue:123"
 			]
 		},
 		"Settings": {
@@ -1702,25 +1726,25 @@
 			"fundstellen": [
 				"src/App.vue:45",
 				"src/verwaltung/EinstellungenSeite.vue:9",
-				"src/verwaltung/InhaltEditor.vue:163"
+				"src/verwaltung/InhaltEditor.vue:164"
 			]
 		},
 		"Settings saved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/EinstellungenSeite.vue:90"
+				"src/verwaltung/EinstellungenSeite.vue:91"
 			]
 		},
 		"several answers are correct": {
 			"plural": false,
 			"fundstellen": [
-				"templates/oeffentlich/formular.php:97"
+				"templates/oeffentlich/formular.php:114"
 			]
 		},
 		"Several answers can be correct.": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:86"
+				"src/meine/MeineAnsicht.vue:85"
 			]
 		},
 		"Show QR code": {
@@ -1744,19 +1768,25 @@
 		"Some entries could not be processed. Please check them and send the form again.": {
 			"plural": false,
 			"fundstellen": [
-				"templates/oeffentlich/formular.php:37"
+				"templates/oeffentlich/formular.php:57"
+			]
+		},
+		"Some packages are not on this server yet. They arrive with the next daily fetch.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PaketListe.vue:39"
 			]
 		},
 		"Someone else changed this at the same time. Please reload and try again.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:128"
+				"src/texte.ts:134"
 			]
 		},
 		"Something went wrong. Please try again.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:116"
+				"src/texte.ts:122"
 			]
 		},
 		"Staff Briefings & Policies": {
@@ -1776,19 +1806,13 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/InhaltListe.vue:24",
-				"src/verwaltung/InhaltZuweisung.vue:47"
+				"src/verwaltung/InhaltZuweisung.vue:50"
 			]
 		},
 		"Status per person": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:22"
-			]
-		},
-		"Status: %s": {
-			"plural": false,
-			"fundstellen": [
-				"templates/oeffentlich/formular.php:46"
+				"src/verwaltung/InhaltZuweisung.vue:25"
 			]
 		},
 		"submission limit reached on {tag}": {
@@ -1812,13 +1836,13 @@
 		"Text ({sprache})": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:72"
+				"src/verwaltung/InhaltEditor.vue:73"
 			]
 		},
 		"Texts and questions of the draft are replaced by the current state of the package. Your own changes to the draft are lost. The published version stays until you publish again.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:402"
+				"src/verwaltung/InhaltEditor.vue:424"
 			]
 		},
 		"Thank you. Your confirmation has been recorded.": {
@@ -1830,7 +1854,7 @@
 		"Thank you. Your confirmation has been saved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:246"
+				"src/meine/MeineAnsicht.vue:245"
 			]
 		},
 		"The address of this link can no longer be shown (the server secret has changed). The link keeps working; create a new link if you need the address again.": {
@@ -1842,7 +1866,7 @@
 		"The answers to these questions were cleared. Please read the content again and try once more.": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:114"
+				"src/meine/MeineAnsicht.vue:113"
 			]
 		},
 		"The chain does not match at entry no. {seq}. Entries may have been changed or removed outside the app. Keep the export and contact your administrator.": {
@@ -1854,19 +1878,19 @@
 		"The content has just been updated. Please read the new version and confirm again.": {
 			"plural": false,
 			"fundstellen": [
-				"templates/oeffentlich/formular.php:36"
+				"templates/oeffentlich/formular.php:56"
 			]
 		},
 		"The content, its versions, assignments and links are deleted. This cannot be undone. Content with confirmations cannot be deleted; archive it instead.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltSeite.vue:129"
+				"src/verwaltung/InhaltSeite.vue:137"
 			]
 		},
 		"The deadline counts from the assignment, a new version or the repetition date. With a repetition, each person confirms again that many months after their last confirmation.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:189"
+				"src/verwaltung/InhaltEditor.vue:190"
 			]
 		},
 		"The deadline was {datum}. Please read and confirm now.": {
@@ -1878,19 +1902,19 @@
 		"The document could not be used.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:136"
+				"src/texte.ts:142"
 			]
 		},
 		"The document is too large (up to 25 MB).": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:138"
+				"src/texte.ts:144"
 			]
 		},
 		"The draft becomes version {version}. Everyone assigned is asked to read and confirm this version; earlier confirmations stay recorded for their version.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:345"
+				"src/verwaltung/InhaltEditor.vue:367"
 			]
 		},
 		"The draft differs from the published version {version}.": {
@@ -1899,28 +1923,34 @@
 				"src/verwaltung/InhaltEditor.vue:16"
 			]
 		},
+		"The draft has unsaved changes. Save them before you leave?": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/InhaltEditor.vue:301"
+			]
+		},
 		"The draft now has the current package state. Check it and publish it.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:412"
+				"src/verwaltung/InhaltEditor.vue:434"
 			]
 		},
 		"The extra question is too long (up to 60 characters).": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:154"
+				"src/texte.ts:160"
 			]
 		},
 		"The form has expired. Please check your entries and send it again.": {
 			"plural": false,
 			"fundstellen": [
-				"templates/oeffentlich/formular.php:30"
+				"templates/oeffentlich/formular.php:50"
 			]
 		},
 		"The introduction is too long (up to 4000 characters).": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:132"
+				"src/texte.ts:138"
 			]
 		},
 		"The limits protect against misuse if the link is passed on. For an event with many people at once, raise “At most per 10 minutes”.": {
@@ -1944,7 +1974,7 @@
 		"The list was shortened because the groups are very large. The CSV export contains all confirmations.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltZuweisung.vue:34"
+				"src/verwaltung/InhaltZuweisung.vue:37"
 			]
 		},
 		"The maximum number of participants for this link has been reached. Please ask the person who sent it to you for a new one.": {
@@ -1956,19 +1986,19 @@
 		"The name is too long (up to 100 characters).": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:153"
+				"src/texte.ts:159"
 			]
 		},
 		"The name is too long.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:157"
+				"src/texte.ts:163"
 			]
 		},
 		"The package data is invalid.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:145"
+				"src/texte.ts:151"
 			]
 		},
 		"The QR code could not be created.": {
@@ -1980,19 +2010,25 @@
 		"The reason can be at most 100 characters long.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:151"
+				"src/texte.ts:157"
+			]
+		},
+		"The selected groups have not been saved yet. Save them before you leave?": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/InhaltZuweisung.vue:237"
 			]
 		},
 		"The server could not be reached.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:122"
+				"src/texte.ts:128"
 			]
 		},
 		"The server could not complete the request. Please try again later.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:123"
+				"src/texte.ts:129"
 			]
 		},
 		"The server fetches packages once a day.": {
@@ -2004,7 +2040,7 @@
 		"The stored package failed the signature check and is not used. It is fetched again automatically.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PaketListe.vue:71"
+				"src/verwaltung/PaketListe.vue:87"
 			]
 		},
 		"The timestamp anchor is switched off in the settings.": {
@@ -2016,13 +2052,13 @@
 		"The timestamp anchor is switched off.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/NachweisSeite.vue:115"
+				"src/verwaltung/NachweisSeite.vue:117"
 			]
 		},
 		"The timestamp service could not be reached. The app tries again automatically.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/NachweisSeite.vue:122"
+				"src/verwaltung/NachweisSeite.vue:124"
 			]
 		},
 		"The ZIP file contains all confirmations (CSV), the confirmed versions with their documents, the chain, the anchors and a script to check them without this app.": {
@@ -2034,31 +2070,37 @@
 		"There are more active participants than your Plus plan includes. Existing content and links keep working; new packages and links need a larger plan.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:148"
+				"src/texte.ts:154"
+			]
+		},
+		"There is already an anchor for today. Entries added since then are anchored tomorrow.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/NachweisSeite.vue:115"
 			]
 		},
 		"This answer is not correct yet.": {
 			"plural": false,
 			"fundstellen": [
-				"templates/oeffentlich/formular.php:100"
+				"templates/oeffentlich/formular.php:117"
 			]
 		},
 		"This answer was not correct.": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:106"
+				"src/meine/MeineAnsicht.vue:105"
 			]
 		},
 		"This confirmation has already been recorded.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:127"
+				"src/texte.ts:133"
 			]
 		},
 		"This content already has confirmations and cannot be deleted. Archive it instead.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:143"
+				"src/texte.ts:149"
 			]
 		},
 		"This content is archived and cannot be changed. Activate it again to edit it.": {
@@ -2067,52 +2109,58 @@
 				"src/verwaltung/InhaltEditor.vue:11"
 			]
 		},
+		"This content is published but not assigned to any group yet. It does not appear under “My briefings” for anyone.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/InhaltSeite.vue:56"
+			]
+		},
 		"This content was not created from a package.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:146"
+				"src/texte.ts:152"
 			]
 		},
 		"This entry has already been cancelled.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:149"
+				"src/texte.ts:155"
 			]
 		},
 		"This file was shared with you without download permission and cannot be used here.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:150"
+				"src/texte.ts:156"
 			]
 		},
 		"This form has already been sent. If you want to confirm again, please reload the page.": {
 			"plural": false,
 			"fundstellen": [
-				"templates/oeffentlich/formular.php:31"
+				"templates/oeffentlich/formular.php:51"
 			]
 		},
 		"this function": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:107"
+				"src/texte.ts:113"
 			]
 		},
 		"This group does not exist.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:144"
+				"src/texte.ts:150"
 			]
 		},
 		"This language is not available.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:129"
+				"src/texte.ts:135"
 			]
 		},
 		"This link has already been used and cannot be deleted. Switch it off instead.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:156"
+				"src/texte.ts:162"
 			]
 		},
 		"This link has been switched off. Please ask the person who sent it to you.": {
@@ -2130,19 +2178,13 @@
 		"This needs Plus ({funktion}).": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:119"
-			]
-		},
-		"This package has not been fetched yet.": {
-			"plural": false,
-			"fundstellen": [
-				"src/verwaltung/PaketListe.vue:68"
+				"src/texte.ts:125"
 			]
 		},
 		"This package is not available on this server at the moment.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:147"
+				"src/texte.ts:153"
 			]
 		},
 		"This page does not exist or cannot be shown right now. Please check the address or try again later.": {
@@ -2154,34 +2196,34 @@
 		"This state is too old to be used for new contents. It is updated with the next successful fetch.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PaketListe.vue:65"
+				"src/verwaltung/PaketListe.vue:84"
 			]
 		},
 		"This status change is not possible. Publish the content first.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:140"
+				"src/texte.ts:146"
 			]
 		},
 		"timestamp anchor": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:102"
+				"src/texte.ts:108"
 			]
 		},
 		"Timestamp anchor": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/EinstellungenSeite.vue:33",
+				"src/verwaltung/EinstellungenSeite.vue:34",
 				"src/verwaltung/NachweisSeite.vue:31"
 			]
 		},
 		"Title": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:73",
+				"src/verwaltung/InhaltEditor.vue:74",
 				"src/verwaltung/InhaltListe.vue:21",
-				"src/verwaltung/InhaltListe.vue:68"
+				"src/verwaltung/InhaltListe.vue:74"
 			]
 		},
 		"To assign contents, managers can choose from all groups of this Nextcloud and see the display names of their members and whether they confirmed, independent of the sharing settings. Choose these groups with care.": {
@@ -2190,16 +2232,22 @@
 				"src/verwaltung/EinstellungenSeite.vue:22"
 			]
 		},
+		"To get them right away, open the Plus page and choose “Update now” under “Maintained content”.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PaketListe.vue:41"
+			]
+		},
 		"Too many confirmations via this link right now. Please try again in a few minutes.": {
 			"plural": false,
 			"fundstellen": [
-				"templates/oeffentlich/formular.php:32"
+				"templates/oeffentlich/formular.php:52"
 			]
 		},
 		"Too many requests. Please wait a moment.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:124"
+				"src/texte.ts:130"
 			]
 		},
 		"Type code": {
@@ -2211,31 +2259,33 @@
 		"Unsaved changes": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:217"
+				"src/verwaltung/InhaltEditor.vue:218",
+				"src/verwaltung/InhaltEditor.vue:300",
+				"src/verwaltung/InhaltZuweisung.vue:236"
 			]
 		},
 		"Updating from a content package needs Plus. The content itself stays usable.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:416"
+				"src/verwaltung/InhaltEditor.vue:438"
 			]
 		},
 		"Usable, update pending": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:91"
+				"src/texte.ts:97"
 			]
 		},
 		"Use a content package": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltListe.vue:101"
+				"src/verwaltung/InhaltListe.vue:107"
 			]
 		},
 		"Use as draft": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PaketListe.vue:83"
+				"src/verwaltung/PaketListe.vue:99"
 			]
 		},
 		"Valid until (optional)": {
@@ -2255,14 +2305,14 @@
 			"fundstellen": [
 				"lib/Service/ExportDienst.php:56",
 				"src/verwaltung/InhaltListe.vue:27",
-				"src/verwaltung/InhaltZuweisung.vue:100",
-				"src/verwaltung/PaketListe.vue:41"
+				"src/verwaltung/InhaltZuweisung.vue:103",
+				"src/verwaltung/PaketListe.vue:60"
 			]
 		},
 		"Version {version} published.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/InhaltEditor.vue:356"
+				"src/verwaltung/InhaltEditor.vue:378"
 			]
 		},
 		"Version {version}, published on {datum}": {
@@ -2275,7 +2325,7 @@
 		"Version %1$s, published %2$s": {
 			"plural": false,
 			"fundstellen": [
-				"templates/oeffentlich/formular.php:44"
+				"templates/oeffentlich/formular.php:64"
 			]
 		},
 		"version %s": {
@@ -2299,7 +2349,7 @@
 		"You are not allowed to do this.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:121"
+				"src/texte.ts:127"
 			]
 		},
 		"You can fetch them now on the Plus page in the administration settings.": {
@@ -2317,19 +2367,19 @@
 		"You confirmed version {version} on {datum}.": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:185"
+				"src/meine/MeineAnsicht.vue:184"
 			]
 		},
 		"You confirmed version {version} on {datum}. Next confirmation due on {naechste}.": {
 			"plural": false,
 			"fundstellen": [
-				"src/meine/MeineAnsicht.vue:184"
+				"src/meine/MeineAnsicht.vue:183"
 			]
 		},
 		"Your full name": {
 			"plural": false,
 			"fundstellen": [
-				"templates/oeffentlich/formular.php:112"
+				"templates/oeffentlich/formular.php:129"
 			]
 		}
 	}

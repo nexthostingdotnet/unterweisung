@@ -21,8 +21,9 @@
 			<h3>{{ t('unterweisung', 'Content package') }}</h3>
 			<p>{{ t('unterweisung', 'Created from a content package: version {version}, as of {stand}.', { version: entwurf.paket.version, stand: tagDatum(entwurf.paket.stand) }) }}</p>
 			<p v-if="(entwurf.paket.norm ?? []).length" class="uw-leise">
-				{{ t('unterweisung', 'References: {liste}', { liste: (entwurf.paket.norm ?? []).join('; ') }) }}
+				{{ t('unterweisung', 'References: {liste}', { liste: (entwurf.paket.norm ?? []).join('; ') }, ROH) }}
 			</p>
+			<TextBloecke v-if="entwurf.paket.hinweis" :text="entwurf.paket.hinweis" />
 			<NcButton :disabled="arbeitet || nurLesen" @click="paketHolen">
 				{{ t('unterweisung', 'Get current package state') }}
 			</NcButton>
@@ -230,22 +231,24 @@
 import type { EntwurfDaten, InhaltVoll } from '../api.ts'
 
 import { getFilePickerBuilder, showError, showSuccess } from '@nextcloud/dialogs'
-import { t } from '@nextcloud/l10n'
+import { n, t } from '@nextcloud/l10n'
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import NcTextArea from '@nextcloud/vue/components/NcTextArea'
 import NcTextField from '@nextcloud/vue/components/NcTextField'
+import TextBloecke from '../components/TextBloecke.vue'
 import PlusHinweis from './PlusHinweis.vue'
 import { ApiFehler, api } from '../api.ts'
 import {
-	antwortEntfernen, entwurfAus, MAX_ABSCHNITTE, MAX_ANTWORTEN, MAX_FRAGEN, MAX_SPRACHEN, MIME, neueFrage, richtigSetzen,
+	antwortEntfernen, entwurfAus, luecken, MAX_ABSCHNITTE, MAX_ANTWORTEN, MAX_FRAGEN, MAX_SPRACHEN, MIME, neueFrage, richtigSetzen,
 	spracheEntfernen, spracheHinzufuegen, verschieben, WIEDERHOLUNG,
 } from '../entwurf.ts'
-import { fragen } from '../frage.ts'
+import { fragen, waehlenLassen } from '../frage.ts'
 import { usePlus } from '../lizenz/usePlus.ts'
-import { fehlerText, groesse, SPRACH_AUSWAHL, sprachName, tagDatum, wiederholungText } from '../texte.ts'
+import { fehlerText, groesse, ROH, SPRACH_AUSWAHL, sprachName, tagDatum, wiederholungText } from '../texte.ts'
+import { bewachen } from '../ungespeichert.ts'
 
 const props = defineProps<{ inhalt: InhaltVoll }>()
 const emit = defineEmits<{ aktualisiert: [inhalt: InhaltVoll] }>()
@@ -290,6 +293,24 @@ function warnen(e: BeforeUnloadEvent): void {
 }
 onMounted(() => window.addEventListener('beforeunload', warnen))
 onBeforeUnmount(() => window.removeEventListener('beforeunload', warnen))
+
+/** Wechsel innerhalb der App (anderer Reiter, Navigation, Zurück): speichern, verwerfen oder bleiben. */
+async function darfWeg(): Promise<boolean> {
+	const wahl = await waehlenLassen(
+		t('unterweisung', 'Unsaved changes'),
+		t('unterweisung', 'The draft has unsaved changes. Save them before you leave?'),
+		t('unterweisung', 'Save draft'),
+		t('unterweisung', 'Discard changes'),
+	)
+	return wahl === 'nein' || (wahl === 'ja' && await speichern())
+}
+
+let wacheAus: (() => void) | null = null
+watch(geaendert, (an) => {
+	wacheAus?.()
+	wacheAus = an ? bewachen(darfWeg) : null
+})
+onBeforeUnmount(() => wacheAus?.())
 
 function spracheNeu(): void {
 	if (!neueSprache.value) {
@@ -340,9 +361,10 @@ async function vorherSpeichern(): Promise<boolean> {
 }
 
 async function veroeffentlichen(): Promise<void> {
+	const offen = luecken(entwurf.value)
 	if (!await fragen(
 		t('unterweisung', 'Publish version {version}', { version: props.inhalt.version + 1 }),
-		t('unterweisung', 'The draft becomes version {version}. Everyone assigned is asked to read and confirm this version; earlier confirmations stay recorded for their version.', { version: props.inhalt.version + 1 }),
+		(offen > 0 ? n('unterweisung', 'The text still contains %n passage in square brackets to fill in.', 'The text still contains %n passages in square brackets to fill in.', offen) + ' ' : '') + t('unterweisung', 'The draft becomes version {version}. Everyone assigned is asked to read and confirm this version; earlier confirmations stay recorded for their version.', { version: props.inhalt.version + 1 }),
 		t('unterweisung', 'Publish'),
 	)) {
 		return
